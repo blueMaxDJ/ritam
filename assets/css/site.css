@@ -1,0 +1,1079 @@
+:root {
+  --paper: #f3ead7;
+  --paper-2: #e9dcc4;
+  --ink: #1a140f;
+  --ink-soft: #4a3f34;
+  --saffron: #9a3f12;
+  --saffron-bright: #c45c26;
+  --marigold: #c9842a;
+  --indigo: #243056;
+  --indigo-soft: #3c4d78;
+  --forest: #1e4a3c;
+  --kumkum: #7d303c;
+  --line: rgba(138, 112, 68, 0.45);
+  --gold: #8a7044;
+  --display: "Tiro Telugu", "Noto Serif Telugu", serif;
+  --serif: "Noto Serif Telugu", "Tiro Telugu", serif;
+  --sans: "Noto Sans Telugu", sans-serif;
+  --latin: "Cormorant Garamond", "Times New Roman", serif;
+  --shadow: 0 16px 40px rgba(36, 28, 18, 0.08);
+  --header: 4.4rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.85;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 0% -10%, rgba(196, 92, 38, 0.09), transparent 46%),
+    radial-gradient(ellipse at 100% 0%, rgba(36, 48, 86, 0.07), transparent 42%),
+    linear-gradient(180deg, #f7f1e4 0%, #f3ead7 38%, #efe2cc 100%);
+  min-height: 100vh;
+}
+
+img, svg { max-width: 100%; }
+
+a { color: var(--saffron); text-underline-offset: 0.18em; }
+
+a:hover { color: var(--kumkum); }
+
+:focus-visible {
+  outline: 2px solid var(--saffron-bright);
+  outline-offset: 3px;
+}
+
+::selection { background: #ead3a4; color: var(--ink); }
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--indigo);
+  color: var(--paper);
+  padding: 0.5rem 0.8rem;
+  z-index: 20;
+}
+
+.skip:focus { top: 0.5rem; color: var(--paper); }
+
+.wrap {
+  width: min(1080px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(243, 234, 215, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: var(--header);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--indigo);
+  text-decoration: none;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  letter-spacing: 0;
+}
+
+.brand small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  line-height: 1.3;
+}
+
+.brand-mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+}
+
+.nav-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.nav-toggle:focus-visible + .nav-btn {
+  outline: 2px solid var(--saffron-bright);
+  outline-offset: 3px;
+}
+
+.nav-btn {
+  display: none;
+  margin-left: auto;
+  border: 1px solid var(--indigo);
+  color: var(--indigo);
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-family: var(--sans);
+  cursor: pointer;
+}
+
+#site-nav {
+  display: flex;
+  gap: 0.35rem 1.1rem;
+  margin-left: auto;
+  align-items: center;
+}
+
+#site-nav a {
+  color: var(--indigo);
+  text-decoration: none;
+  font-family: var(--sans);
+  font-size: 1rem;
+}
+
+#site-nav a[aria-current="page"] {
+  color: var(--saffron);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+main { padding-bottom: 4rem; }
+
+.page-hero, .home-hero { padding: 2.2rem 0 0.5rem; }
+
+.kicker {
+  font-family: var(--sans);
+  color: var(--saffron);
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--indigo);
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); margin: 0 0 0.6rem; }
+
+h2 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin: 2.4rem 0 0.7rem;
+}
+
+h3 { font-size: 1.45rem; margin: 0 0 0.4rem; }
+
+.lede, .prose { max-width: 42rem; }
+
+.lede { font-size: 1.25rem; color: var(--ink-soft); }
+
+.prose p, .panel p, .era-body p { margin: 0 0 0.9rem; }
+
+.note, .source {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  max-width: 42rem;
+}
+
+.source { margin-top: 0.4rem; }
+
+.onpage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  margin: 1.2rem 0 0.4rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.onpage a {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.section { margin-top: 2.6rem; }
+
+.mantra {
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+  line-height: 1.7;
+  color: var(--indigo);
+  margin: 0.3rem 0;
+}
+
+.iast {
+  font-family: var(--latin);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: var(--gold);
+  margin: 0 0 0.8rem;
+}
+
+.quote-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.quote-row blockquote, .panel, .card, .era-body, .readout {
+  background: rgba(255, 251, 244, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  padding: 1rem 1.1rem 1.05rem;
+  box-shadow: var(--shadow);
+}
+
+.quote-row blockquote { margin: 0; }
+
+.quote-row footer, .panel footer {
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.8rem 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--indigo);
+  border-radius: 999px;
+  padding: 0.28rem 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.98rem;
+  color: var(--indigo);
+  background: transparent;
+  cursor: pointer;
+}
+
+.chip { position: relative; }
+.chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--saffron-bright);
+  outline-offset: 3px;
+}
+
+.chip:has(input:checked) {
+  background: var(--indigo);
+  color: #f7f1e4;
+}
+
+.speak, button.tool {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--saffron);
+  background: transparent;
+  color: var(--saffron);
+  padding: 0.35rem 0.85rem;
+  cursor: pointer;
+}
+
+.speak:hover, button.tool:hover { background: rgba(154, 63, 18, 0.08); }
+
+button.tool.primary {
+  background: var(--indigo);
+  color: #f7f1e4;
+  border-color: var(--indigo);
+}
+
+.timeline {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0 0 0 1.1rem;
+  border-left: 2px solid var(--gold);
+}
+
+.timeline li { margin: 0 0 0.75rem; }
+
+.timeline details {
+  background: rgba(255, 251, 244, 0.66);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.55rem 0.9rem 0.2rem;
+  position: relative;
+}
+
+.timeline details::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--saffron-bright);
+  position: absolute;
+  left: calc(-1.1rem - 0.45rem);
+  top: 1rem;
+  box-shadow: 0 0 0 4px var(--paper);
+}
+
+.timeline summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--indigo);
+  list-style: none;
+}
+
+.timeline summary::-webkit-details-marker { display: none; }
+
+.timeline summary .era-no {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--saffron);
+  display: block;
+}
+
+.when { display: grid; gap: 0.2rem; margin: 0.35rem 0 0.6rem; }
+
+.when span {
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+.era-body { padding-bottom: 0.6rem; }
+
+.path-grid, .split, .life-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.2rem;
+  align-items: center;
+}
+
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 251, 244, 0.78);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  padding: 1rem 1.1rem 1.1rem;
+  min-height: 100%;
+  box-shadow: var(--shadow);
+}
+
+.card-link strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.6rem;
+  color: var(--indigo);
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+}
+
+.card-link[data-visited="yes"] { outline: 2px solid rgba(30, 74, 60, 0.35); }
+
+.visited-flag {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--forest);
+  display: none;
+}
+
+.card-link[data-visited="yes"] .visited-flag { display: inline; }
+
+.bindu {
+  position: relative;
+  width: min(34rem, 100%);
+  aspect-ratio: 1;
+  margin: 1.5rem auto 0.5rem;
+}
+
+.bindu-ring {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px dashed var(--gold);
+  animation: turn 90s linear infinite;
+}
+
+.bindu-core {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--indigo);
+  color: #f7f1e4;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  box-shadow: var(--shadow);
+}
+
+.bindu-node {
+  position: absolute;
+  width: 8.2rem;
+  text-align: center;
+  text-decoration: none;
+  color: var(--indigo);
+  font-family: var(--sans);
+  background: rgba(255, 251, 244, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 0.4rem;
+}
+
+.bindu-node span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--saffron);
+}
+
+.bindu-node:hover { border-color: var(--saffron); color: var(--saffron); }
+
+.n1 { top: 0; left: 50%; transform: translateX(-50%); }
+.n2 { top: 50%; right: 0; transform: translateY(-50%); }
+.n3 { bottom: 0; left: 50%; transform: translateX(-50%); }
+.n4 { top: 50%; left: 0; transform: translateY(-50%); }
+
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  background: rgba(255, 251, 244, 0.7);
+}
+
+th, td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 0.55rem 0.6rem;
+  vertical-align: top;
+}
+
+th {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--indigo);
+}
+
+.mandala {
+  position: relative;
+  width: min(38rem, 100%);
+  aspect-ratio: 1;
+  margin: 0.5rem auto 1rem;
+}
+
+.mandala::before {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.mandala .hub,
+.mandala .sat {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7rem;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}
+
+.mandala .hub {
+  transform: translate(-50%, -50%);
+  width: 7.4rem;
+  height: 7.4rem;
+  border-radius: 50%;
+  z-index: 1;
+  background: var(--paper);
+}
+
+.mandala .sat {
+  transform:
+    translate(-50%, -50%)
+    rotate(calc(var(--i) * 40deg))
+    translateY(calc(-1 * min(13.5rem, 36vw)))
+    rotate(calc(var(--i) * -40deg));
+}
+
+.viz {
+  margin: 0.6rem 0 0.4rem;
+}
+
+.kosha-nest { display: grid; place-items: center; margin: 0.4rem 0 0.8rem; }
+
+.shell {
+  border-radius: 1.4rem;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 251, 244, 0.45);
+}
+
+.shell span {
+  display: block;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.shell-anna { background: rgba(138, 90, 52, 0.16); width: min(28rem, 100%); }
+.shell-prana { background: rgba(61, 111, 138, 0.16); }
+.shell-mano { background: rgba(125, 48, 60, 0.12); }
+.shell-vijnana { background: rgba(36, 48, 86, 0.12); }
+.shell-ananda {
+  background: rgba(201, 132, 42, 0.28);
+  min-height: 4.2rem;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  color: var(--indigo);
+}
+
+.chariot-svg, .birds-svg, .stream-svg { width: 100%; height: auto; display: block; }
+
+.chariot-svg .part { transition: opacity 0.25s ease; }
+
+.state-bar, .lamp-row, .threads, .orbs {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-end;
+  min-height: 4.5rem;
+}
+
+.state-bar span, .lamp-row span {
+  flex: 1;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: rgba(36, 48, 86, 0.18);
+}
+
+.orbs { align-items: center; min-height: 5rem; }
+
+.orbs i {
+  display: block;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  font-style: normal;
+}
+
+.orb-earth { background: #8a5a34; }
+.orb-water { background: #3d6f8a; }
+.orb-fire { background: #c45c26; }
+.orb-air { background: #b7c7bf; }
+.orb-space { background: #243056; }
+
+.season-sky {
+  height: 7.5rem;
+  border-radius: 1rem;
+  position: relative;
+  overflow: hidden;
+  background: conic-gradient(
+    from -90deg,
+    #7d9a4e 0 60deg,
+    #c47b2b 60deg 120deg,
+    #355f7a 120deg 180deg,
+    #d8c59a 180deg 240deg,
+    #a65b32 240deg 300deg,
+    #7f9098 300deg 360deg
+  );
+}
+
+.season-needle {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 2px;
+  height: 42%;
+  margin-left: -1px;
+  background: #1a140f;
+  transform-origin: bottom center;
+  transform: rotate(30deg);
+}
+
+.day-sky {
+  position: relative;
+  height: 8rem;
+  border-radius: 1rem 1rem 0 0;
+  background: linear-gradient(#d7c7a4, #f4efe4 70%);
+  border-bottom: 1px solid var(--gold);
+  overflow: hidden;
+}
+
+.sun-marker {
+  position: absolute;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: #d4892a;
+  left: 8%;
+  bottom: 1.1rem;
+  transition: left 0.35s ease, bottom 0.35s ease, background 0.35s ease;
+}
+
+.river-track {
+  position: relative;
+  height: 3.2rem;
+  margin: 0.6rem 0 1rem;
+  border-radius: 999px;
+  background:
+    linear-gradient(#e7d7b4, #e7d7b4) 0 46% / 100% 2px no-repeat,
+    linear-gradient(90deg, #8a5a34, #3d6f8a 40%, #1e4a3c 70%, #243056);
+  background-size: 100% 2px, 100% 100%;
+}
+
+#boat {
+  position: absolute;
+  top: 50%;
+  left: 24%;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--indigo);
+  transform: translate(-50%, -70%);
+}
+
+.balance-layout, .tool-row {
+  display: grid;
+  grid-template-columns: 1fr 16rem;
+  gap: 1rem;
+  align-items: center;
+}
+
+.balance-layout label, .slider-block label {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  gap: 0.45rem 0.6rem;
+  align-items: center;
+  font-family: var(--sans);
+  margin: 0.45rem 0;
+}
+.balance-layout label .bar { grid-column: 1 / -1; }
+
+input[type="range"] { width: 100%; accent-color: var(--saffron); }
+
+.bar {
+  display: block;
+  height: 0.35rem;
+  background: rgba(36, 48, 86, 0.12);
+  border-radius: 999px;
+  margin-top: 0.15rem;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--saffron-bright);
+  border-radius: inherit;
+  width: 60%;
+  font-style: normal;
+}
+
+.bowl {
+  width: min(16rem, 70%);
+  margin: 0.4rem auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.taste {
+  height: 2.4rem;
+  border-radius: 999px;
+  opacity: 0.18;
+  border: 1px solid var(--line);
+}
+
+.taste.on { opacity: 1; }
+.taste-bitter { background: #6b8f3c; }
+.taste-sweet { background: #e0b15a; }
+.taste-sour { background: #c46a2f; }
+.taste-salt { background: #d9d3c5; }
+.taste-heat { background: #9a3030; }
+.taste-astringe { background: #8d6b4a; }
+
+.stack {
+  width: min(16rem, 80%);
+  margin: 0.4rem auto 0.8rem;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  min-height: 8rem;
+}
+
+.petal {
+  display: block;
+  height: 0.95rem;
+  border-radius: 999px;
+  margin-top: -0.15rem;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.05);
+}
+
+.muggu {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.muggu svg { position: absolute; inset: 0; }
+
+.dot {
+  position: absolute;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  border: 0;
+  background: var(--indigo);
+  transform: translate(-50%, -50%);
+  padding: 0;
+  cursor: pointer;
+}
+
+.dot.is-tip { background: var(--saffron-bright); box-shadow: 0 0 0 4px rgba(196, 92, 38, 0.25); }
+
+.muggu-line { stroke: var(--kumkum); stroke-width: 3; stroke-linecap: round; }
+
+.thread {
+  flex: 1;
+  height: 5.5rem;
+  border-radius: 999px;
+  opacity: 0.28;
+  background-size: 100% 200%;
+  animation: flow 3.5s linear infinite;
+}
+
+.t-ganga { background-image: linear-gradient(#9ec4d6, #3d6f8a); }
+.t-yamuna { background-image: linear-gradient(#d7c0d4, #6d5378); }
+.t-sarasvati { background-image: linear-gradient(#efe4c4, #b7a36a); }
+.t-godavari { background-image: linear-gradient(#b7d0b0, #1e4a3c); }
+.t-krishna { background-image: linear-gradient(#c9d4ea, #243056); }
+.t-kaveri { background-image: linear-gradient(#f0d0b0, #a65b32); }
+.t-narmada { background-image: linear-gradient(#d5e2dc, #3e6b62); }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.6rem 0 2.4rem;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+.site-footer .wrap { display: grid; gap: 0.7rem; }
+
+.footer-nav { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; font-family: var(--sans); }
+
+.footer-nav a { text-decoration: none; }
+
+details.plain {
+  border-top: 1px solid var(--line);
+  padding: 0.4rem 0;
+}
+
+details.plain summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 1.25rem;
+  color: var(--indigo);
+}
+
+.check-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.check-grid label {
+  font-family: var(--sans);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  background: rgba(255, 251, 244, 0.7);
+}
+
+.tool-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.8rem; }
+
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes flow { to { background-position: 0 -200%; } }
+@keyframes fade { from { opacity: 0.35; } to { opacity: 1; } }
+
+@supports selector(:has(*)) {
+  .switcher > .panels > [data-panel] { display: none; }
+  .switcher > .panels > :where([data-panel]) { animation: fade 0.28s ease; }
+
+  .switcher:has(> .chips input[value="rig"]:checked) > .panels > [data-panel="rig"],
+  .switcher:has(> .chips input[value="yajur"]:checked) > .panels > [data-panel="yajur"],
+  .switcher:has(> .chips input[value="sama"]:checked) > .panels > [data-panel="sama"],
+  .switcher:has(> .chips input[value="atharva"]:checked) > .panels > [data-panel="atharva"],
+  .switcher:has(> .chips input[value="nasadiya"]:checked) > .panels > [data-panel="nasadiya"],
+  .switcher:has(> .chips input[value="purusha"]:checked) > .panels > [data-panel="purusha"],
+  .switcher:has(> .chips input[value="agni"]:checked) > .panels > [data-panel="agni"],
+  .switcher:has(> .chips input[value="indra"]:checked) > .panels > [data-panel="indra"],
+  .switcher:has(> .chips input[value="varuna"]:checked) > .panels > [data-panel="varuna"],
+  .switcher:has(> .chips input[value="ushas"]:checked) > .panels > [data-panel="ushas"],
+  .switcher:has(> .chips input[value="soma"]:checked) > .panels > [data-panel="soma"],
+  .switcher:has(> .chips input[value="savitr"]:checked) > .panels > [data-panel="savitr"],
+  .switcher:has(> .chips input[value="samhita"]:checked) > .panels > [data-panel="samhita"],
+  .switcher:has(> .chips input[value="pada"]:checked) > .panels > [data-panel="pada"],
+  .switcher:has(> .chips input[value="artha"]:checked) > .panels > [data-panel="artha"],
+  .switcher:has(> .chips input[value="prajnanam"]:checked) > .panels > [data-panel="prajnanam"],
+  .switcher:has(> .chips input[value="aham"]:checked) > .panels > [data-panel="aham"],
+  .switcher:has(> .chips input[value="tattvam"]:checked) > .panels > [data-panel="tattvam"],
+  .switcher:has(> .chips input[value="ayam"]:checked) > .panels > [data-panel="ayam"],
+  .switcher:has(> .chips input[value="brahman"]:checked) > .panels > [data-panel="brahman"],
+  .switcher:has(> .chips input[value="atman"]:checked) > .panels > [data-panel="atman"],
+  .switcher:has(> .chips input[value="omkara"]:checked) > .panels > [data-panel="omkara"],
+  .switcher:has(> .chips input[value="karma"]:checked) > .panels > [data-panel="karma"],
+  .switcher:has(> .chips input[value="moksha"]:checked) > .panels > [data-panel="moksha"],
+  .switcher:has(> .chips input[value="breath"]:checked) > .panels > [data-panel="breath"],
+  .switcher:has(> .chips input[value="avidya"]:checked) > .panels > [data-panel="avidya"],
+  .switcher:has(> .chips input[value="food"]:checked) > .panels > [data-panel="food"],
+  .switcher:has(> .chips input[value="neti"]:checked) > .panels > [data-panel="neti"],
+  .switcher:has(> .chips input[value="rta"]:checked) > .panels > [data-panel="rta"],
+  .switcher:has(> .chips input[value="eater"]:checked) > .panels > [data-panel="eater"],
+  .switcher:has(> .chips input[value="watcher"]:checked) > .panels > [data-panel="watcher"],
+  .switcher:has(> .chips input[value="salt"]:checked) > .panels > [data-panel="salt"],
+  .switcher:has(> .chips input[value="maitreyi"]:checked) > .panels > [data-panel="maitreyi"],
+  .switcher:has(> .chips input[value="gargi"]:checked) > .panels > [data-panel="gargi"],
+  .switcher:has(> .chips input[value="nachiketa"]:checked) > .panels > [data-panel="nachiketa"],
+  .switcher:has(> .chips input[value="anna"]:checked) > .panels > [data-panel="anna"],
+  .switcher:has(> .chips input[value="prana"]:checked) > .panels > [data-panel="prana"],
+  .switcher:has(> .chips input[value="mano"]:checked) > .panels > [data-panel="mano"],
+  .switcher:has(> .chips input[value="vijnana"]:checked) > .panels > [data-panel="vijnana"],
+  .switcher:has(> .chips input[value="ananda"]:checked) > .panels > [data-panel="ananda"],
+  .switcher:has(> .chips input[value="rider"]:checked) > .panels > [data-panel="rider"],
+  .switcher:has(> .chips input[value="cart"]:checked) > .panels > [data-panel="cart"],
+  .switcher:has(> .chips input[value="driver"]:checked) > .panels > [data-panel="driver"],
+  .switcher:has(> .chips input[value="reins"]:checked) > .panels > [data-panel="reins"],
+  .switcher:has(> .chips input[value="horses"]:checked) > .panels > [data-panel="horses"],
+  .switcher:has(> .chips input[value="wake"]:checked) > .panels > [data-panel="wake"],
+  .switcher:has(> .chips input[value="dream"]:checked) > .panels > [data-panel="dream"],
+  .switcher:has(> .chips input[value="sleep"]:checked) > .panels > [data-panel="sleep"],
+  .switcher:has(> .chips input[value="turiya"]:checked) > .panels > [data-panel="turiya"],
+  .switcher:has(> .chips input[value="word"]:checked) > .panels > [data-panel="word"],
+  .switcher:has(> .chips input[value="study"]:checked) > .panels > [data-panel="study"],
+  .switcher:has(> .chips input[value="elders"]:checked) > .panels > [data-panel="elders"],
+  .switcher:has(> .chips input[value="gift"]:checked) > .panels > [data-panel="gift"],
+  .switcher:has(> .chips input[value="doubt"]:checked) > .panels > [data-panel="doubt"],
+  .switcher:has(> .chips input[value="brahmacharya"]:checked) > .panels > [data-panel="brahmacharya"],
+  .switcher:has(> .chips input[value="grihastha"]:checked) > .panels > [data-panel="grihastha"],
+  .switcher:has(> .chips input[value="vanaprastha"]:checked) > .panels > [data-panel="vanaprastha"],
+  .switcher:has(> .chips input[value="sannyasa"]:checked) > .panels > [data-panel="sannyasa"],
+  .switcher:has(> .chips input[value="jnana"]:checked) > .panels > [data-panel="jnana"],
+  .switcher:has(> .chips input[value="bhakti"]:checked) > .panels > [data-panel="bhakti"],
+  .switcher:has(> .chips input[value="karmayoga"]:checked) > .panels > [data-panel="karmayoga"],
+  .switcher:has(> .chips input[value="raja"]:checked) > .panels > [data-panel="raja"],
+  .switcher:has(> .chips input[value="sattva"]:checked) > .panels > [data-panel="sattva"],
+  .switcher:has(> .chips input[value="rajas"]:checked) > .panels > [data-panel="rajas"],
+  .switcher:has(> .chips input[value="tamas"]:checked) > .panels > [data-panel="tamas"],
+  .switcher:has(> .chips input[value="earth"]:checked) > .panels > [data-panel="earth"],
+  .switcher:has(> .chips input[value="water"]:checked) > .panels > [data-panel="water"],
+  .switcher:has(> .chips input[value="fire"]:checked) > .panels > [data-panel="fire"],
+  .switcher:has(> .chips input[value="air"]:checked) > .panels > [data-panel="air"],
+  .switcher:has(> .chips input[value="space"]:checked) > .panels > [data-panel="space"],
+  .switcher:has(> .chips input[value="vasanta"]:checked) > .panels > [data-panel="vasanta"],
+  .switcher:has(> .chips input[value="grishma"]:checked) > .panels > [data-panel="grishma"],
+  .switcher:has(> .chips input[value="varsha"]:checked) > .panels > [data-panel="varsha"],
+  .switcher:has(> .chips input[value="sharat"]:checked) > .panels > [data-panel="sharat"],
+  .switcher:has(> .chips input[value="hemanta"]:checked) > .panels > [data-panel="hemanta"],
+  .switcher:has(> .chips input[value="shishira"]:checked) > .panels > [data-panel="shishira"],
+  .switcher:has(> .chips input[value="braahmi"]:checked) > .panels > [data-panel="braahmi"],
+  .switcher:has(> .chips input[value="sandhya"]:checked) > .panels > [data-panel="sandhya"],
+  .switcher:has(> .chips input[value="work"]:checked) > .panels > [data-panel="work"],
+  .switcher:has(> .chips input[value="noon"]:checked) > .panels > [data-panel="noon"],
+  .switcher:has(> .chips input[value="afternoon"]:checked) > .panels > [data-panel="afternoon"],
+  .switcher:has(> .chips input[value="lamp"]:checked) > .panels > [data-panel="lamp"],
+  .switcher:has(> .chips input[value="story"]:checked) > .panels > [data-panel="story"],
+  .switcher:has(> .chips input[value="sleep"]:checked) > .panels > [data-panel="sleep"],
+  .switcher:has(> .chips input[value="ugadi"]:checked) > .panels > [data-panel="ugadi"],
+  .switcher:has(> .chips input[value="srirama"]:checked) > .panels > [data-panel="srirama"],
+  .switcher:has(> .chips input[value="vinayaka"]:checked) > .panels > [data-panel="vinayaka"],
+  .switcher:has(> .chips input[value="dasara"]:checked) > .panels > [data-panel="dasara"],
+  .switcher:has(> .chips input[value="deepavali"]:checked) > .panels > [data-panel="deepavali"],
+  .switcher:has(> .chips input[value="sankranti"]:checked) > .panels > [data-panel="sankranti"],
+  .switcher:has(> .chips input[value="shivaratri"]:checked) > .panels > [data-panel="shivaratri"],
+  .switcher:has(> .chips input[value="bathukamma"]:checked) > .panels > [data-panel="bathukamma"],
+  .switcher:has(> .chips input[value="ganga"]:checked) > .panels > [data-panel="ganga"],
+  .switcher:has(> .chips input[value="yamuna"]:checked) > .panels > [data-panel="yamuna"],
+  .switcher:has(> .chips input[value="sarasvati"]:checked) > .panels > [data-panel="sarasvati"],
+  .switcher:has(> .chips input[value="godavari"]:checked) > .panels > [data-panel="godavari"],
+  .switcher:has(> .chips input[value="krishna"]:checked) > .panels > [data-panel="krishna"],
+  .switcher:has(> .chips input[value="kaveri"]:checked) > .panels > [data-panel="kaveri"],
+  .switcher:has(> .chips input[value="narmada"]:checked) > .panels > [data-panel="narmada"],
+  .switcher:has(> .chips input[value="vaidik"]:checked) > .panels > [data-panel="vaidik"],
+  .switcher:has(> .chips input[value="shramana"]:checked) > .panels > [data-panel="shramana"],
+  .switcher:has(> .chips input[value="laukika"]:checked) > .panels > [data-panel="laukika"] {
+    display: block;
+  }
+
+  body:has(input[name="chrono"][value="research"]:checked) .when-traditional,
+  body:has(input[name="chrono"][value="traditional"]:checked) .when-research { display: none; }
+
+  .switcher:has(> .chips input[value="rider"]:checked) .part-rider,
+  .switcher:has(> .chips input[value="cart"]:checked) .part-cart,
+  .switcher:has(> .chips input[value="driver"]:checked) .part-driver,
+  .switcher:has(> .chips input[value="reins"]:checked) .part-reins,
+  .switcher:has(> .chips input[value="horses"]:checked) .part-horses { opacity: 1; stroke-width: 3; }
+
+  .chariot-svg .part { opacity: 0.28; }
+
+  .switcher:has(> .chips input[value="eater"]:checked) .bird-watcher,
+  .switcher:has(> .chips input[value="watcher"]:checked) .bird-eater { opacity: 0.25; }
+
+  .switcher:has(> .chips input[value="vaidik"]:checked) .path-vaidik,
+  .switcher:has(> .chips input[value="shramana"]:checked) .path-shramana,
+  .switcher:has(> .chips input[value="laukika"]:checked) .path-laukika { opacity: 1; stroke-width: 7; }
+
+  .stream-svg .flow { opacity: 0.28; fill: none; stroke-width: 5; stroke-linecap: round; }
+
+  .switcher:has(> .chips input[value="anna"]:checked) .shell-anna,
+  .switcher:has(> .chips input[value="prana"]:checked) .shell-prana,
+  .switcher:has(> .chips input[value="mano"]:checked) .shell-mano,
+  .switcher:has(> .chips input[value="vijnana"]:checked) .shell-vijnana,
+  .switcher:has(> .chips input[value="ananda"]:checked) .shell-ananda {
+    box-shadow: inset 0 0 0 2px var(--saffron);
+  }
+
+  .switcher:has(> .chips input[value="wake"]:checked) .seg-wake,
+  .switcher:has(> .chips input[value="dream"]:checked) .seg-dream,
+  .switcher:has(> .chips input[value="sleep"]:checked) .seg-sleep,
+  .switcher:has(> .chips input[value="turiya"]:checked) .seg-turiya { flex: 2.4; height: 1.15rem; }
+
+  .seg-wake { background: #c45c26; }
+  .seg-dream { background: #3c4d78; }
+  .seg-sleep { background: #243056; }
+  .seg-turiya { background: #d4b06a; }
+
+  .switcher:has(> .chips input[value="earth"]:checked) .orb-earth,
+  .switcher:has(> .chips input[value="water"]:checked) .orb-water,
+  .switcher:has(> .chips input[value="fire"]:checked) .orb-fire,
+  .switcher:has(> .chips input[value="air"]:checked) .orb-air,
+  .switcher:has(> .chips input[value="space"]:checked) .orb-space {
+    transform: scale(1.45);
+  }
+
+  .switcher:has(> .chips input[value="grishma"]:checked) .season-needle { transform: rotate(90deg); }
+  .switcher:has(> .chips input[value="varsha"]:checked) .season-needle { transform: rotate(150deg); }
+  .switcher:has(> .chips input[value="sharat"]:checked) .season-needle { transform: rotate(210deg); }
+  .switcher:has(> .chips input[value="hemanta"]:checked) .season-needle { transform: rotate(270deg); }
+  .switcher:has(> .chips input[value="shishira"]:checked) .season-needle { transform: rotate(330deg); }
+
+  .switcher:has(> .chips input[value="sandhya"]:checked) .sun-marker { left: 18%; bottom: 3rem; }
+  .switcher:has(> .chips input[value="work"]:checked) .sun-marker { left: 32%; bottom: 5.4rem; }
+  .switcher:has(> .chips input[value="noon"]:checked) .sun-marker { left: 47%; bottom: 6.1rem; background: #e2a123; }
+  .switcher:has(> .chips input[value="afternoon"]:checked) .sun-marker { left: 62%; bottom: 4.6rem; }
+  .switcher:has(> .chips input[value="lamp"]:checked) .sun-marker { left: 76%; bottom: 2.3rem; background: #c45c26; }
+  .switcher:has(> .chips input[value="story"]:checked) .sun-marker { left: 86%; bottom: 1.3rem; background: #3c4d78; }
+  .switcher:has(> .chips input[value="sleep"]:checked) .sun-marker { left: 92%; bottom: 0.7rem; background: #1a140f; }
+
+  .switcher:has(> .chips input[value="ugadi"]:checked) .lamp-ugadi,
+  .switcher:has(> .chips input[value="srirama"]:checked) .lamp-srirama,
+  .switcher:has(> .chips input[value="vinayaka"]:checked) .lamp-vinayaka,
+  .switcher:has(> .chips input[value="dasara"]:checked) .lamp-dasara,
+  .switcher:has(> .chips input[value="deepavali"]:checked) .lamp-deepavali,
+  .switcher:has(> .chips input[value="sankranti"]:checked) .lamp-sankranti,
+  .switcher:has(> .chips input[value="shivaratri"]:checked) .lamp-shivaratri,
+  .switcher:has(> .chips input[value="bathukamma"]:checked) .lamp-bathukamma {
+    background: #e2b14a;
+    box-shadow: 0 0 12px #e2b14a;
+    height: 1.15rem;
+  }
+
+  .switcher:has(> .chips input[value="ganga"]:checked) .t-ganga,
+  .switcher:has(> .chips input[value="yamuna"]:checked) .t-yamuna,
+  .switcher:has(> .chips input[value="sarasvati"]:checked) .t-sarasvati,
+  .switcher:has(> .chips input[value="godavari"]:checked) .t-godavari,
+  .switcher:has(> .chips input[value="krishna"]:checked) .t-krishna,
+  .switcher:has(> .chips input[value="kaveri"]:checked) .t-kaveri,
+  .switcher:has(> .chips input[value="narmada"]:checked) .t-narmada {
+    opacity: 1;
+    height: 8.5rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .nav-btn { display: inline-flex; }
+  #site-nav {
+    display: none;
+    position: absolute;
+    top: var(--header);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.6rem 1rem 1rem;
+    background: rgba(243, 234, 215, 0.98);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-toggle:checked ~ #site-nav { display: flex; }
+  .quote-row, .path-grid, .split, .life-grid, .balance-layout, .tool-row {
+    grid-template-columns: 1fr;
+  }
+  .bindu { aspect-ratio: auto; display: grid; gap: 0.55rem; }
+  .bindu-ring { display: none; }
+  .bindu-core { position: relative; inset: auto; width: 9rem; height: 9rem; margin: 0 auto 0.4rem; }
+  .bindu-node { position: static; transform: none; width: auto; }
+  .mandala { aspect-ratio: auto; display: flex; }
+  .mandala::before { display: none; }
+  .mandala .hub, .mandala .sat {
+    position: static;
+    transform: none;
+    width: auto;
+    height: auto;
+    left: auto;
+    top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bindu-ring, .thread { animation: none; }
+  .sun-marker, .orbs i, .thread, .switcher > .panels > :where([data-panel]) {
+    transition: none;
+    animation: none;
+  }
+}
