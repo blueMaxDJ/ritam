@@ -468,23 +468,20 @@ button.tool.primary {
 
 .bindu-ring {
   position: absolute;
-  inset: 18%;
-  border-radius: 50%;
-  border: 1px dashed var(--gold);
-  animation: turn 90s linear infinite;
+  inset: 17%;
+  width: 66%;
 }
 
 .bindu-core {
   position: absolute;
-  inset: 34%;
-  border-radius: 50%;
+  inset: 0;
   display: grid;
   place-items: center;
-  background: var(--indigo);
-  color: #f7f1e4;
+  pointer-events: none;
+  color: var(--indigo);
   font-family: var(--display);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  box-shadow: var(--shadow);
+  font-size: clamp(1.1rem, 4vw, 1.75rem);
+  line-height: 1;
 }
 
 .bindu-node {
@@ -582,138 +579,203 @@ th {
   margin: 0.6rem 0 0.4rem;
 }
 
-.kosha-nest { display: grid; place-items: center; margin: 0.4rem 0 0.8rem; }
+.manuscript {
+  display: block;
+  max-width: 100%;
+  stroke: var(--indigo);
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  --clay: #9a3f12;
+  --gold-ink: #d4892a;
+  --wash-indigo: color-mix(in srgb, var(--paper) 79%, var(--indigo));
+  --wash-green: color-mix(in srgb, var(--paper) 74%, var(--forest));
+  --wash-clay: color-mix(in srgb, var(--paper) 79%, var(--clay));
+  --wash-saffron: color-mix(in srgb, var(--paper) 66%, var(--gold-ink));
+}
+
+.chariot-svg, .birds-svg, .stream-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+.chariot-svg { max-width: 46rem; }
+.birds-svg { max-width: 35rem; }
+.stream-svg { max-width: 34rem; }
+
+.chariot-svg .part, .birds-svg g, .stream-svg .flow {
+  transition: opacity 0.25s ease;
+}
+
+.stream-svg .flow {
+  fill: none;
+  stroke: var(--pigment);
+}
+
+.stream-svg .current-bed {
+  fill: color-mix(in srgb, var(--paper) 56%, var(--pigment));
+}
+
+.kosha-nest {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, max-content);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.65rem, 4vw, 1.5rem);
+  margin: 0.4rem 0 0.8rem;
+}
 
 .shell {
-  border-radius: 1.4rem;
-  padding: 0.55rem;
-  border: 1px solid var(--line);
-  background: rgba(255, 251, 244, 0.45);
+  fill: color-mix(in srgb, var(--paper) 81%, var(--pigment));
+  stroke: var(--pigment);
+  transition: fill 0.25s ease, stroke-width 0.25s ease;
 }
 
-.shell span {
-  display: block;
-  text-align: center;
+.kosha-key {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--indigo);
   font-family: var(--sans);
   font-size: 0.82rem;
-  color: var(--ink-soft);
 }
 
-.shell-anna { background: rgba(138, 90, 52, 0.16); width: min(28rem, 100%); }
-.shell-prana { background: rgba(61, 111, 138, 0.16); }
-.shell-mano { background: rgba(125, 48, 60, 0.12); }
-.shell-vijnana { background: rgba(36, 48, 86, 0.12); }
-.shell-ananda {
-  background: rgba(201, 132, 42, 0.28);
-  min-height: 4.2rem;
-  display: grid;
-  place-items: center;
-  font-family: var(--display);
-  color: var(--indigo);
-}
-
-.chariot-svg, .birds-svg, .stream-svg { width: 100%; height: auto; display: block; }
-
-.chariot-svg .part { transition: opacity 0.25s ease; }
-
-.state-bar, .lamp-row, .threads, .orbs {
+.kosha-key li {
   display: flex;
-  gap: 0.4rem;
-  align-items: flex-end;
-  min-height: 4.5rem;
+  align-items: baseline;
+  gap: 0.5em;
 }
 
-.state-bar span, .lamp-row span {
-  flex: 1;
-  height: 0.7rem;
-  border-radius: 999px;
-  background: rgba(36, 48, 86, 0.18);
+.kosha-key li::before {
+  content: "";
+  flex: 0 0 0.65em;
+  height: 0.65em;
+  border: 1px solid currentColor;
+  background: color-mix(in srgb, var(--paper) 73%, currentColor);
+  transform: rotate(45deg);
 }
 
-.orbs { align-items: center; min-height: 5rem; }
+.kosha-key li:nth-child(1), .kosha-key li:nth-child(5) { color: #9a3f12; }
+.kosha-key li:nth-child(2) { color: var(--forest); }
+.kosha-key li:nth-child(3) { color: var(--indigo); }
+.kosha-key li:nth-child(3)::before { background: #d4892a; }
 
-.orbs i {
+.state-bar, .lamp-row, .orbs, .threads {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.1rem, 0.7vw, 0.5rem);
+  margin-inline: auto;
+}
+
+.state-bar { max-width: 23rem; }
+.lamp-row { max-width: 34rem; }
+.orbs { max-width: 24rem; }
+.threads { max-width: 29rem; align-items: start; }
+
+.state-bar span, .lamp-row span, .orbs i {
+  border: 1px solid transparent;
+  transition: border-color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.state-bar span, .orbs i { border-radius: 50% 50% 42% 42%; }
+
+.lamp-row span {
+  border-radius: 50% 50% 0 0;
+}
+
+.lamp-flame { fill: var(--wash-saffron); }
+
+.thread {
   display: block;
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 50%;
-  font-style: normal;
+  color: var(--indigo);
+  max-width: 4rem;
+  width: 100%;
+  justify-self: center;
+  transition: opacity 0.25s ease;
 }
 
-.orb-earth { background: #8a5a34; }
-.orb-water { background: #3d6f8a; }
-.orb-fire { background: #c45c26; }
-.orb-air { background: #b7c7bf; }
-.orb-space { background: #243056; }
+.thread svg {
+  width: 100%;
+  height: var(--thread-height, 4.5rem);
+  stroke: currentColor;
+  transition: height 0.25s ease;
+}
+
+.river-strand { stroke-width: 5; }
+.t-yamuna, .t-kaveri { color: var(--clay, #9a3f12); }
+.t-sarasvati { color: var(--gold-ink, #d4892a); }
+.t-sarasvati .river-strand { stroke-dasharray: 5 3; }
+.t-godavari, .t-narmada { color: var(--forest); }
 
 .season-sky {
-  height: 7.5rem;
-  border-radius: 1rem;
   position: relative;
-  overflow: hidden;
-  background: conic-gradient(
-    from -90deg,
-    #7d9a4e 0 60deg,
-    #c47b2b 60deg 120deg,
-    #355f7a 120deg 180deg,
-    #d8c59a 180deg 240deg,
-    #a65b32 240deg 300deg,
-    #7f9098 300deg 360deg
-  );
+  width: min(100%, 14rem);
+  margin-inline: auto;
 }
 
 .season-needle {
   position: absolute;
-  left: 50%;
-  top: 8%;
-  width: 2px;
-  height: 42%;
-  margin-left: -1px;
-  background: #1a140f;
-  transform-origin: bottom center;
+  left: 45%;
+  top: 12.5%;
+  width: 10%;
+  height: 41.667%;
+  transform-origin: 50% 90%;
   transform: rotate(30deg);
+  transition: transform 0.35s ease;
 }
 
 .day-sky {
   position: relative;
-  height: 8rem;
-  border-radius: 1rem 1rem 0 0;
-  background: linear-gradient(#d7c7a4, #f4efe4 70%);
-  border-bottom: 1px solid var(--gold);
+  height: 10rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
   overflow: hidden;
+}
+
+.sky-landscape, .river-landscape {
+  width: 100%;
+  height: 100%;
 }
 
 .sun-marker {
   position: absolute;
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 50%;
-  background: #d4892a;
+  width: 2.25rem;
   left: 8%;
-  bottom: 1.1rem;
-  transition: left 0.35s ease, bottom 0.35s ease, background 0.35s ease;
+  bottom: 1.9rem;
+  color: #d4892a;
+  transform: translateX(-50%);
+  transition: left 0.35s ease, bottom 0.35s ease, color 0.35s ease;
 }
 
 .river-track {
   position: relative;
-  height: 3.2rem;
-  margin: 0.6rem 0 1rem;
-  border-radius: 999px;
-  background:
-    linear-gradient(#e7d7b4, #e7d7b4) 0 46% / 100% 2px no-repeat,
-    linear-gradient(90deg, #8a5a34, #3d6f8a 40%, #1e4a3c 70%, #243056);
-  background-size: 100% 2px, 100% 100%;
+  height: 4.5rem;
+  margin: 0.6rem 1.4rem 1rem;
+}
+
+.river-landscape {
+  position: absolute;
+  max-width: none;
+  inset-inline: -1.4rem;
+  width: calc(100% + 2.8rem);
 }
 
 #boat {
   position: absolute;
   top: 50%;
   left: 24%;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50% 50% 45% 45%;
-  background: var(--indigo);
-  transform: translate(-50%, -70%);
+  width: 2.8rem;
+  transform: translate(-50%, -68%);
+  transition: left 0.25s ease;
+}
+
+.aims-compass {
+  width: min(100%, 15rem);
+  margin-inline: auto;
 }
 
 .balance-layout, .tool-row {
@@ -817,22 +879,6 @@ input[type="range"] { width: 100%; accent-color: var(--saffron); }
 
 .muggu-line { stroke: var(--kumkum); stroke-width: 3; stroke-linecap: round; }
 
-.thread {
-  flex: 1;
-  height: 5.5rem;
-  border-radius: 999px;
-  opacity: 0.28;
-  background-size: 100% 200%;
-  animation: flow 3.5s linear infinite;
-}
-
-.t-ganga { background-image: linear-gradient(#9ec4d6, #3d6f8a); }
-.t-yamuna { background-image: linear-gradient(#d7c0d4, #6d5378); }
-.t-sarasvati { background-image: linear-gradient(#efe4c4, #b7a36a); }
-.t-godavari { background-image: linear-gradient(#b7d0b0, #1e4a3c); }
-.t-krishna { background-image: linear-gradient(#c9d4ea, #243056); }
-.t-kaveri { background-image: linear-gradient(#f0d0b0, #a65b32); }
-.t-narmada { background-image: linear-gradient(#d5e2dc, #3e6b62); }
 
 .site-footer {
   border-top: 1px solid var(--line);
@@ -875,8 +921,6 @@ details.plain summary {
 
 .tool-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.8rem; }
 
-@keyframes turn { to { transform: rotate(360deg); } }
-@keyframes flow { to { background-position: 0 -200%; } }
 @keyframes fade { from { opacity: 0.35; } to { opacity: 1; } }
 
 @supports selector(:has(*)) {
@@ -995,43 +1039,43 @@ details.plain summary {
   .switcher:has(> .chips input[value="cart"]:checked) .part-cart,
   .switcher:has(> .chips input[value="driver"]:checked) .part-driver,
   .switcher:has(> .chips input[value="reins"]:checked) .part-reins,
-  .switcher:has(> .chips input[value="horses"]:checked) .part-horses { opacity: 1; stroke-width: 3; }
+  .switcher:has(> .chips input[value="horses"]:checked) .part-horses { opacity: 1; }
 
-  .chariot-svg .part { opacity: 0.28; }
+  .chariot-svg .part { opacity: 0.38; }
 
   .switcher:has(> .chips input[value="eater"]:checked) .bird-watcher,
   .switcher:has(> .chips input[value="watcher"]:checked) .bird-eater { opacity: 0.25; }
 
   .switcher:has(> .chips input[value="vaidik"]:checked) .path-vaidik,
   .switcher:has(> .chips input[value="shramana"]:checked) .path-shramana,
-  .switcher:has(> .chips input[value="laukika"]:checked) .path-laukika { opacity: 1; stroke-width: 7; }
+  .switcher:has(> .chips input[value="laukika"]:checked) .path-laukika { opacity: 1; }
 
-  .stream-svg .flow { opacity: 0.28; fill: none; stroke-width: 5; stroke-linecap: round; }
+  .stream-svg .flow { opacity: 0.42; }
 
   .switcher:has(> .chips input[value="anna"]:checked) .shell-anna,
   .switcher:has(> .chips input[value="prana"]:checked) .shell-prana,
   .switcher:has(> .chips input[value="mano"]:checked) .shell-mano,
   .switcher:has(> .chips input[value="vijnana"]:checked) .shell-vijnana,
   .switcher:has(> .chips input[value="ananda"]:checked) .shell-ananda {
-    box-shadow: inset 0 0 0 2px var(--saffron);
+    fill: color-mix(in srgb, var(--paper) 55%, var(--pigment));
+    stroke-width: 3;
   }
+
+  .state-bar span, .orbs i, .lamp-row span { opacity: 0.57; }
 
   .switcher:has(> .chips input[value="wake"]:checked) .seg-wake,
   .switcher:has(> .chips input[value="dream"]:checked) .seg-dream,
   .switcher:has(> .chips input[value="sleep"]:checked) .seg-sleep,
-  .switcher:has(> .chips input[value="turiya"]:checked) .seg-turiya { flex: 2.4; height: 1.15rem; }
-
-  .seg-wake { background: #c45c26; }
-  .seg-dream { background: #3c4d78; }
-  .seg-sleep { background: #243056; }
-  .seg-turiya { background: #d4b06a; }
+  .switcher:has(> .chips input[value="turiya"]:checked) .seg-turiya { border-color: var(--indigo); background: #d4892a26; opacity: 1; }
 
   .switcher:has(> .chips input[value="earth"]:checked) .orb-earth,
   .switcher:has(> .chips input[value="water"]:checked) .orb-water,
   .switcher:has(> .chips input[value="fire"]:checked) .orb-fire,
   .switcher:has(> .chips input[value="air"]:checked) .orb-air,
   .switcher:has(> .chips input[value="space"]:checked) .orb-space {
-    transform: scale(1.45);
+    border-color: var(--indigo);
+    background: #d4892a26;
+    opacity: 1;
   }
 
   .switcher:has(> .chips input[value="grishma"]:checked) .season-needle { transform: rotate(90deg); }
@@ -1040,13 +1084,13 @@ details.plain summary {
   .switcher:has(> .chips input[value="hemanta"]:checked) .season-needle { transform: rotate(270deg); }
   .switcher:has(> .chips input[value="shishira"]:checked) .season-needle { transform: rotate(330deg); }
 
-  .switcher:has(> .chips input[value="sandhya"]:checked) .sun-marker { left: 18%; bottom: 3rem; }
-  .switcher:has(> .chips input[value="work"]:checked) .sun-marker { left: 32%; bottom: 5.4rem; }
-  .switcher:has(> .chips input[value="noon"]:checked) .sun-marker { left: 47%; bottom: 6.1rem; background: #e2a123; }
-  .switcher:has(> .chips input[value="afternoon"]:checked) .sun-marker { left: 62%; bottom: 4.6rem; }
-  .switcher:has(> .chips input[value="lamp"]:checked) .sun-marker { left: 76%; bottom: 2.3rem; background: #c45c26; }
-  .switcher:has(> .chips input[value="story"]:checked) .sun-marker { left: 86%; bottom: 1.3rem; background: #3c4d78; }
-  .switcher:has(> .chips input[value="sleep"]:checked) .sun-marker { left: 92%; bottom: 0.7rem; background: #1a140f; }
+  .switcher:has(> .chips input[value="sandhya"]:checked) .sun-marker { left: 18%; bottom: 3.25rem; }
+  .switcher:has(> .chips input[value="work"]:checked) .sun-marker { left: 32%; bottom: 5.55rem; }
+  .switcher:has(> .chips input[value="noon"]:checked) .sun-marker { left: 47%; bottom: 6.75rem; }
+  .switcher:has(> .chips input[value="afternoon"]:checked) .sun-marker { left: 62%; bottom: 5.65rem; }
+  .switcher:has(> .chips input[value="lamp"]:checked) .sun-marker { left: 76%; bottom: 3.6rem; color: #9a3f12; }
+  .switcher:has(> .chips input[value="story"]:checked) .sun-marker { left: 86%; bottom: 2.35rem; color: var(--indigo); }
+  .switcher:has(> .chips input[value="sleep"]:checked) .sun-marker { left: 92%; bottom: 1.2rem; color: var(--indigo); }
 
   .switcher:has(> .chips input[value="ugadi"]:checked) .lamp-ugadi,
   .switcher:has(> .chips input[value="srirama"]:checked) .lamp-srirama,
@@ -1056,10 +1100,12 @@ details.plain summary {
   .switcher:has(> .chips input[value="sankranti"]:checked) .lamp-sankranti,
   .switcher:has(> .chips input[value="shivaratri"]:checked) .lamp-shivaratri,
   .switcher:has(> .chips input[value="bathukamma"]:checked) .lamp-bathukamma {
-    background: #e2b14a;
-    box-shadow: 0 0 12px #e2b14a;
-    height: 1.15rem;
+    opacity: 1;
+    border-color: #9a3f12;
+    background: #d4892a26;
   }
+
+  .thread { opacity: 0.48; }
 
   .switcher:has(> .chips input[value="ganga"]:checked) .t-ganga,
   .switcher:has(> .chips input[value="yamuna"]:checked) .t-yamuna,
@@ -1069,7 +1115,7 @@ details.plain summary {
   .switcher:has(> .chips input[value="kaveri"]:checked) .t-kaveri,
   .switcher:has(> .chips input[value="narmada"]:checked) .t-narmada {
     opacity: 1;
-    height: 8.5rem;
+    --thread-height: 6.75rem;
   }
 }
 
@@ -1092,9 +1138,15 @@ details.plain summary {
   .quote-row, .path-grid, .split, .life-grid, .balance-layout, .tool-row {
     grid-template-columns: 1fr;
   }
-  .bindu { aspect-ratio: auto; display: grid; gap: 0.55rem; }
-  .bindu-ring { display: none; }
-  .bindu-core { position: relative; inset: auto; width: 9rem; height: 9rem; margin: 0 auto 0.4rem; }
+  .bindu {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .bindu-ring, .bindu-core { grid-area: 1 / 1 / 2 / -1; position: static; }
+  .bindu-ring { width: min(100%, 17rem); justify-self: center; }
+  .bindu-core { font-size: 1.35rem; }
   .bindu-node { position: static; transform: none; width: auto; }
   .mandala { aspect-ratio: auto; display: flex; }
   .mandala::before { display: none; }
@@ -1110,8 +1162,9 @@ details.plain summary {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bindu-ring, .thread { animation: none; }
-  .sun-marker, .orbs i, .thread, .switcher > .panels > :where([data-panel]) {
+  .chariot-svg .part, .birds-svg g, .stream-svg .flow, .shell,
+  .sun-marker, .season-needle, #boat, .orbs i, .state-bar span, .lamp-row span,
+  .thread, .thread svg, .switcher > .panels > :where([data-panel]) {
     transition: none;
     animation: none;
   }

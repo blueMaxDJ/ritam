@@ -17,7 +17,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#243056"/><circle cx="32" cy="32" r="16" fill="none" stroke="#f3ead7" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="#d4892a"/></svg>
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#243056" stroke-width="3.5"/><circle cx="16" cy="16" r="4.5" fill="#9a3f12"/></svg>
         <span>Ṛtam<small>the rhythm that was heard</small></span>
       </a>
       <nav class="lang-switch" aria-label="Language">
@@ -99,7 +99,21 @@
           <label>Age <input id="age" type="range" min="8" max="90" value="28"> <span id="age-num">28</span></label>
           <p class="source">The inner sense of the step now: <span id="age-name">the household</span></p>
         </div>
-        <div class="river-track" aria-hidden="true"><span id="boat"></span></div>
+        <div class="river-track" aria-hidden="true">
+          <svg class="manuscript river-landscape" viewBox="0 0 600 90" preserveAspectRatio="none">
+            <path d="M0 23Q81 55 162 22T327 21T486 27Q544 42 600 17V62Q548 89 481 74T331 68T171 69T0 66Z" fill="var(--wash-indigo)"/>
+            <path d="M1 34Q78 64 166 31T331 32T484 36Q547 53 599 27M1 57Q82 77 170 57T331 55T483 65Q542 79 599 52" fill="none" opacity=".55"/>
+            <path d="M25 53Q62 63 99 56M120 49L144 43M187 43Q213 33 246 35M290 43L322 48M372 53L402 50M441 50L462 55M510 65Q551 72 573 57" fill="none"/>
+            <path d="M47 36q-5-6-3-13m4 13q1-10 6-13M176 71q-2 9-9 12m10-11v11M329 24q-3-8 1-14m1 14q3-6 9-9M443 66q2 9-4 17m7-17l4 11M568 24q-5-7-4-12m5 11q-1-7 3-10" fill="none" stroke="var(--forest)" stroke-width="2"/>
+          </svg>
+          <span id="boat">
+            <svg class="manuscript" viewBox="0 0 52 48">
+              <path d="M25 6V34M26 9Q32 21 43 27L26 26ZM23 13Q20 23 11 29L23 27Z" fill="var(--wash-saffron)"/>
+              <path d="M3 30Q26 38 49 28Q44 43 27 43Q10 43 3 30Z" fill="var(--gold-ink)"/>
+              <path d="M10 36Q27 42 42 36" fill="none"/>
+            </svg>
+          </span>
+        </div>
         <div class="switcher">
           <div class="chips" role="radiogroup" aria-label="Stage of life">
             <label class="chip"><input type="radio" name="ashrama" value="brahmacharya"> Brahmacharya</label>
@@ -126,9 +140,20 @@
             <label>Kama <input type="range" min="0" max="10" value="5" data-axis="kama"> <span data-out="kama">5</span><span class="bar"><i data-fill="kama"></i></span></label>
             <label>Moksha <input type="range" min="0" max="10" value="5" data-axis="moksha"> <span data-out="moksha">5</span><span class="bar"><i data-fill="moksha"></i></span></label>
           </div>
-          <svg viewBox="0 0 200 200" role="img" aria-label="A diamond of the four aims">
-            <polygon points="100,16 184,100 100,184 16,100" fill="rgba(255,251,244,0.8)" stroke="#8a7044" stroke-width="2"/>
-            <circle id="balance-dot" cx="100" cy="100" r="8" fill="#9a3f12"/>
+          <svg class="aims-compass manuscript" viewBox="0 0 200 200" role="img" aria-label="A diamond of the four aims">
+            <path d="M100 7Q136 59 193 100Q138 140 100 193Q62 140 7 100Q64 57 100 7Z" fill="var(--wash-saffron)"/>
+            <path d="M100 17L183 100L100 183L17 100Z" fill="var(--paper)"/>
+            <path d="M100 23L174 100L100 100Z" fill="var(--wash-green)"/>
+            <path d="M174 100L100 177V100Z" fill="var(--wash-saffron)"/>
+            <path d="M100 177L26 100H100Z" fill="var(--wash-clay)"/>
+            <path d="M26 100L100 23V100Z" fill="var(--wash-indigo)"/>
+            <path d="M100 44L156 100L100 156L44 100ZM100 63L137 100L100 137L63 100Z" fill="none" stroke-dasharray="2 4" opacity=".7"/>
+            <path d="M100 23V177M26 100H174" fill="none"/>
+            <g fill="var(--paper)">
+              <path d="M100 18L107 30L100 41L93 30Z"/><path d="M182 100L171 107L160 100L171 93Z"/>
+              <path d="M100 182L93 171L100 160L107 171Z"/><path d="M18 100L29 93L40 100L29 107Z"/>
+            </g>
+            <circle id="balance-dot" cx="100" cy="100" r="7" fill="var(--clay)" stroke="var(--paper)" stroke-width="2"/>
           </svg>
         </div>
         <p id="balance-note" class="readout" aria-live="polite"></p>
@@ -175,7 +200,11 @@
         <p class="prose">Earth, water, fire, air, space. The Upanishads build both the body and the world with these five. Household life touches them every day. Press a circle.</p>
         <div class="switcher">
           <div class="orbs viz" aria-hidden="true">
-            <i class="orb-earth"></i><i class="orb-water"></i><i class="orb-fire"></i><i class="orb-air"></i><i class="orb-space"></i>
+            <i class="orb-earth"><svg class="manuscript" viewBox="0 0 64 64"><path d="M7 43L22 23L29 29L40 15L57 43Z" fill="var(--wash-clay)"/><path d="M25 37L40 15L44 30L48 33M22 23L22 33L17 38M12 49H52M19 54H45" fill="none"/></svg></i>
+            <i class="orb-water"><svg class="manuscript" viewBox="0 0 64 64"><path d="M32 9Q36 21 45 30Q54 45 43 52Q32 61 21 52Q10 45 19 30Q28 20 32 9Z" fill="var(--wash-indigo)"/><path d="M22 37Q19 44 25 48M31 45Q34 48 40 44" fill="none"/></svg></i>
+            <i class="orb-fire"><svg class="manuscript" viewBox="0 0 64 64"><path d="M32 7Q46 20 42 32Q48 29 48 24Q58 42 47 52Q38 60 23 55Q9 49 17 33Q21 36 23 35Q20 23 32 7Z" fill="var(--wash-saffron)"/><path d="M34 30Q37 41 43 44Q43 52 34 54Q24 53 26 46Q27 42 34 30Z" fill="var(--gold-ink)"/></svg></i>
+            <i class="orb-air"><svg class="manuscript" viewBox="0 0 64 64"><path d="M9 25H44Q57 25 53 15Q49 9 43 15M7 33H50Q60 33 58 40Q56 44 51 42M12 42H35Q45 42 41 51Q38 56 33 51" fill="none" stroke="var(--forest)" stroke-width="2.6"/></svg></i>
+            <i class="orb-space"><svg class="manuscript" viewBox="0 0 64 64"><path d="M32 8Q44 19 56 32Q45 45 32 56Q19 45 8 32Q19 19 32 8Z" fill="var(--indigo)"/><path d="M32 18V46M18 32H46M24 24L40 40M40 24L24 40" stroke="var(--paper)" fill="none"/><circle cx="32" cy="32" r="4" fill="var(--gold-ink)" stroke="none"/></svg></i>
           </div>
           <div class="chips" role="radiogroup" aria-label="Element">
             <label class="chip"><input type="radio" name="element" value="earth" checked> Earth</label>
@@ -198,7 +227,21 @@
         <h2>One day</h2>
         <p class="prose">The sun moves. Press a time. This is not a timetable a shastra wrote. It is one day that joins the Vedic twilight with the later rhythm of the house.</p>
         <div class="switcher">
-          <div class="day-sky viz" aria-hidden="true"><div class="sun-marker"></div></div>
+          <div class="day-sky viz" aria-hidden="true">
+            <svg class="manuscript sky-landscape" viewBox="0 0 600 162" preserveAspectRatio="none">
+              <path d="M0 94L32 78L51 86L94 55L125 78L150 68L194 104L244 81L261 87L291 76L328 96L380 73L411 86L459 60L507 85L536 68L600 93V162H0Z" fill="var(--wash-green)" stroke="var(--forest)"/>
+              <path d="M0 123Q71 106 126 124T249 119T370 122T485 124T600 117V162H0Z" fill="var(--wash-saffron)" stroke="var(--forest)"/>
+              <path d="M0 148Q57 131 132 146T266 142T404 143T600 142V162H0Z" fill="var(--wash-indigo)"/>
+              <path d="M28 153H109M19 157H52M223 152H306M397 152H493M45 103Q113-15 285 25T552 133" fill="none" stroke-dasharray="2 5"/>
+              <path d="M44 119l8-15l6 14m5-2l7-19l7 17M520 119l8-21l8 21m7 1l5-16l6 17M91 60l6 8l8 5m350-10l-8 12l14-6" stroke="var(--forest)" fill="none"/>
+            </svg>
+            <div class="sun-marker">
+              <svg class="manuscript" viewBox="0 0 40 40">
+                <circle cx="20" cy="20" r="10" fill="currentColor" stroke="var(--clay)"/>
+                <path d="M20 2V6M20 34V38M2 20H6M34 20H38M7 7L10 10M30 30L33 33M33 7L30 10M7 33L10 30" stroke="currentColor" stroke-width="2.2"/>
+              </svg>
+            </div>
+          </div>
           <div class="chips" role="radiogroup" aria-label="The day">
             <label class="chip"><input type="radio" name="day" value="braahmi" checked> Brahma hour</label>
             <label class="chip"><input type="radio" name="day" value="sandhya"> Twilight</label>
@@ -226,7 +269,38 @@
         <h2>Six seasons</h2>
         <p class="prose">Indian time has six seasons. The needle turns with the season. On Telugu ground the summer is long, the rain is a festival, and Sankranti is the winter harvest.</p>
         <div class="switcher">
-          <div class="season-sky viz" aria-hidden="true"><div class="season-needle"></div></div>
+          <div class="season-sky viz" aria-hidden="true">
+            <svg class="manuscript" viewBox="0 0 240 240">
+              <defs><path id="season-sector" d="M120 120V27A93 93 0 0 1 200.54 73.5Z"/></defs>
+              <circle cx="120" cy="120" r="110" fill="var(--wash-saffron)"/>
+              <circle cx="120" cy="120" r="103" fill="var(--paper)" stroke-dasharray="1 4"/>
+              <use href="#season-sector" fill="var(--wash-green)"/>
+              <use href="#season-sector" fill="var(--wash-saffron)" transform="rotate(60 120 120)"/>
+              <use href="#season-sector" fill="var(--wash-indigo)" transform="rotate(120 120 120)"/>
+              <use href="#season-sector" fill="var(--wash-saffron)" transform="rotate(180 120 120)"/>
+              <use href="#season-sector" fill="var(--wash-clay)" transform="rotate(240 120 120)"/>
+              <use href="#season-sector" fill="var(--paper)" transform="rotate(300 120 120)"/>
+              <circle cx="120" cy="120" r="42" fill="var(--paper)"/>
+              <circle cx="120" cy="120" r="35" fill="none" stroke-dasharray="1 4"/>
+              <g stroke-width="1.6">
+                <path d="M150 63Q135 58 142 47Q146 46 151 53Q152 41 160 44Q165 52 157 56Q168 53 169 59Q164 65 150 63ZM151 56L149 72" fill="var(--paper)" stroke="var(--forest)"/>
+                <circle cx="188" cy="120" r="8" fill="var(--gold-ink)" stroke="var(--clay)"/>
+                <path d="M188 103v4m0 26v4m-16-17h4m25 0h4m-29-12l3 3m17 17l3 3m0-23l-3 3m-17 17l-3 3" stroke="var(--clay)"/>
+                <path d="M140 180Q134 174 142 170Q141 163 151 162Q159 160 163 168Q171 168 170 175Q169 180 161 180Z" fill="var(--paper)"/>
+                <path d="M144 184l-3 6m12-6l-3 6m12-6l-3 6" fill="none"/>
+                <path d="M78 180Q85 166 103 170Q102 186 84 189Z" fill="var(--gold-ink)" stroke="var(--clay)"/>
+                <path d="M76 192l20-18" fill="none" stroke="var(--clay)"/>
+                <path d="M41 128q8-7 16 0t16 0M38 121q8-7 16 0t16 0M36 114q8-7 16 0t16 0" fill="none" stroke="var(--clay)"/>
+                <path d="M85 45Q80 55 77 59Q75 67 85 69Q95 67 93 59Q89 53 85 45Z" fill="var(--wash-indigo)"/>
+              </g>
+            </svg>
+            <div class="season-needle">
+              <svg class="manuscript" viewBox="0 0 24 100">
+                <path d="M12 3L21 21L14 18L15 81L12 92L9 81L10 18L3 21Z" fill="var(--clay)" stroke="var(--paper)" stroke-width="1.5"/>
+                <circle cx="12" cy="90" r="7" fill="var(--gold-ink)"/>
+              </svg>
+            </div>
+          </div>
           <div class="chips" role="radiogroup" aria-label="Season">
             <label class="chip"><input type="radio" name="season" value="vasanta" checked> Spring</label>
             <label class="chip"><input type="radio" name="season" value="grishma"> Summer</label>
@@ -251,7 +325,14 @@
         <p class="prose">There is not one Telugu calendar. The customs of the coast, Rayalaseema, and Telangana differ. What is below is what often appears in the house. Press a lamp. At Ugadi the chutney can be mixed. For Bathukamma a layer of flowers can be added.</p>
         <div class="switcher">
           <div class="lamp-row viz" aria-hidden="true">
-            <span class="lamp-ugadi"></span><span class="lamp-srirama"></span><span class="lamp-vinayaka"></span><span class="lamp-dasara"></span><span class="lamp-deepavali"></span><span class="lamp-sankranti"></span><span class="lamp-shivaratri"></span><span class="lamp-bathukamma"></span>
+            <span class="lamp-ugadi"><svg class="manuscript" viewBox="0 0 64 64"><path class="lamp-flame" d="M33 6Q35 15 40 22Q44 33 34 35Q24 35 25 27Q25 20 33 6Z"/><path d="M32 32L31 41" fill="none"/><path d="M8 37Q31 44 56 37Q48 57 32 57Q15 57 8 37Z" fill="var(--wash-clay)"/><path d="M14 44Q32 50 50 44M22 51Q31 54 42 51" fill="none" stroke="var(--clay)"/></svg></span>
+            <span class="lamp-srirama"><svg class="manuscript" viewBox="0 0 64 64"><path class="lamp-flame" d="M33 6Q35 15 40 22Q44 33 34 35Q24 35 25 27Q25 20 33 6Z"/><path d="M32 32L31 41" fill="none"/><path d="M11 38Q25 42 52 38Q47 51 36 53L36 58H43V60H20V58H28V53Q16 51 11 38Z" fill="var(--wash-clay)"/><path d="M17 43Q31 47 46 43" fill="none" stroke="var(--clay)"/></svg></span>
+            <span class="lamp-vinayaka"><svg class="manuscript" viewBox="0 0 64 64"><path class="lamp-flame" d="M33 6Q35 15 40 22Q44 33 34 35Q24 35 25 27Q25 20 33 6Z"/><path d="M32 32L31 41" fill="none"/><path d="M8 35Q28 49 56 36Q52 53 36 56Q18 59 8 35Z" fill="var(--wash-clay)"/><path d="M16 44Q34 53 51 43M24 51L28 52M33 53L37 52" fill="none" stroke="var(--clay)"/></svg></span>
+            <span class="lamp-dasara"><svg class="manuscript" viewBox="0 0 64 64"><path class="lamp-flame" d="M33 6Q35 15 40 22Q44 33 34 35Q24 35 25 27Q25 20 33 6Z"/><path d="M32 32L31 41" fill="none"/><path d="M7 39Q18 34 28 40Q44 39 57 35Q51 55 33 57Q17 57 7 39Z" fill="var(--wash-clay)"/><path d="M13 42Q32 48 51 41M20 50L26 48L32 53L38 48L44 49" fill="none" stroke="var(--clay)"/></svg></span>
+            <span class="lamp-deepavali"><svg class="manuscript" viewBox="0 0 64 64"><path class="lamp-flame" d="M33 6Q35 15 40 22Q44 33 34 35Q24 35 25 27Q25 20 33 6Z"/><path d="M32 32L31 41" fill="none"/><path d="M8 36Q30 45 55 36Q49 50 37 54H27Q14 51 8 36Z" fill="var(--wash-clay)"/><path d="M14 42Q32 49 49 42M20 48Q30 52 43 48M22 58H42" fill="none" stroke="var(--clay)"/></svg></span>
+            <span class="lamp-sankranti"><svg class="manuscript" viewBox="0 0 64 64"><path class="lamp-flame" d="M33 6Q35 15 40 22Q44 33 34 35Q24 35 25 27Q25 20 33 6Z"/><path d="M32 32L31 41" fill="none"/><path d="M10 37Q31 42 54 37L49 48Q44 54 37 54L39 59H25L27 54Q16 52 10 37Z" fill="var(--wash-clay)"/><path d="M18 44L23 48L28 45L34 50L40 45L45 47" fill="none" stroke="var(--clay)"/></svg></span>
+            <span class="lamp-shivaratri"><svg class="manuscript" viewBox="0 0 64 64"><path class="lamp-flame" d="M33 6Q35 15 40 22Q44 33 34 35Q24 35 25 27Q25 20 33 6Z"/><path d="M32 32L31 41" fill="none"/><path d="M10 38Q31 42 56 37Q50 52 35 54L40 59H23L28 54Q15 52 10 38Z" fill="var(--wash-clay)"/><path d="M16 43Q34 46 49 42M22 49H42" fill="none" stroke="var(--clay)"/></svg></span>
+            <span class="lamp-bathukamma"><svg class="manuscript" viewBox="0 0 64 64"><path class="lamp-flame" d="M33 6Q35 15 40 22Q44 33 34 35Q24 35 25 27Q25 20 33 6Z"/><path d="M32 32L31 41" fill="none"/><path d="M7 38Q18 43 31 40Q45 43 57 38Q49 57 32 57Q15 57 7 38Z" fill="var(--wash-clay)"/><path d="M13 44Q20 52 26 46Q32 54 38 46Q44 52 51 44M24 53Q32 56 40 53" fill="none" stroke="var(--clay)"/></svg></span>
           </div>
           <div class="chips" role="radiogroup" aria-label="Festival">
             <label class="chip"><input type="radio" name="festival" value="ugadi" checked> Ugadi</label>
@@ -316,13 +397,13 @@
         <p class="prose">This is not a map of measurements. It is seeing a river as a thread. Press one, and that thread lengthens. The Godavari and the Krishna are breath for Telugu ground. The Ganga is a pilgrimage. The Sarasvati was sung in the Rigveda, and where she was on the ground is still a debate.</p>
         <div class="switcher">
           <div class="threads viz" aria-hidden="true">
-            <span class="thread t-ganga"></span>
-            <span class="thread t-yamuna"></span>
-            <span class="thread t-sarasvati"></span>
-            <span class="thread t-godavari"></span>
-            <span class="thread t-krishna"></span>
-            <span class="thread t-kaveri"></span>
-            <span class="thread t-narmada"></span>
+            <span class="thread t-ganga"><svg class="manuscript" viewBox="0 0 64 64" preserveAspectRatio=\"none\"><path d="M53 7Q58 21 38 23" fill="none" stroke-width="1.7"/><path class="river-strand" d="M14 4C3 18 46 20 40 33T48 62" fill="none"/><path d="M34 57l-7 1m12 2l-5 3M12 5l7 2" fill="none" stroke-width="1.4"/></svg></span>
+            <span class="thread t-yamuna"><svg class="manuscript" viewBox="0 0 64 64" preserveAspectRatio=\"none\"><path d="M7 17Q14 37 34 29" fill="none" stroke-width="1.7"/><path class="river-strand" d="M44 4Q17 12 33 24T29 47Q14 54 23 62" fill="none"/><path d="M25 50l6 2m-13 5l-5 1" fill="none" stroke-width="1.4"/></svg></span>
+            <span class="thread t-sarasvati"><svg class="manuscript" viewBox="0 0 64 64" preserveAspectRatio=\"none\"><path d="M53 12Q48 27 28 30" fill="none" stroke-width="1.7"/><path class="river-strand" d="M12 3Q44 12 27 28T49 61" fill="none"/><path d="M34 54l-6 3m17 1l-1 4" fill="none" stroke-width="1.4"/></svg></span>
+            <span class="thread t-godavari"><svg class="manuscript" viewBox="0 0 64 64" preserveAspectRatio=\"none\"><path d="M30 39Q54 46 47 61M16 18Q10 11 10 8" fill="none" stroke-width="1.7"/><path class="river-strand" d="M46 3C10 8 19 19 31 28S31 45 22 48Q16 56 24 62" fill="none"/><path d="M19 51l-7 2m30 0l-7-2" fill="none" stroke-width="1.4"/></svg></span>
+            <span class="thread t-krishna"><svg class="manuscript" viewBox="0 0 64 64" preserveAspectRatio=\"none\"><path d="M30 43Q8 51 17 61" fill="none" stroke-width="1.7"/><path class="river-strand" d="M41 4Q49 14 28 21T32 44Q50 54 43 62" fill="none"/><path d="M34 49l-7 3m18 4l7 1" fill="none" stroke-width="1.4"/></svg></span>
+            <span class="thread t-kaveri"><svg class="manuscript" viewBox="0 0 64 64" preserveAspectRatio=\"none\"><path d="M33 46Q46 44 53 57" fill="none" stroke-width="1.7"/><path class="river-strand" d="M16 3Q11 16 35 23T32 46Q26 49 32 62" fill="none"/><path d="M13 6l-6 4m24 46l-6 3" fill="none" stroke-width="1.4"/></svg></span>
+            <span class="thread t-narmada"><svg class="manuscript" viewBox="0 0 64 64" preserveAspectRatio=\"none\"><path d="M53 22Q50 33 31 37" fill="none" stroke-width="1.7"/><path class="river-strand" d="M49 4Q26 10 38 22T22 41Q7 48 17 61" fill="none"/><path d="M20 48l5 3m-12 4l-6 2" fill="none" stroke-width="1.4"/></svg></span>
           </div>
           <div class="chips" role="radiogroup" aria-label="River">
             <label class="chip"><input type="radio" name="river" value="ganga"> Ganga</label>

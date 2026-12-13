@@ -17,7 +17,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#243056"/><circle cx="32" cy="32" r="16" fill="none" stroke="#f3ead7" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="#d4892a"/></svg>
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#243056" stroke-width="3.5"/><circle cx="16" cy="16" r="4.5" fill="#9a3f12"/></svg>
         <span>ఋతం<small>వినబడిన లయ</small></span>
       </a>
       <nav class="lang-switch" aria-label="భాష">
@@ -184,12 +184,29 @@
         <h2>మూడు ధారలు, ఒక నేల</h2>
         <p class="prose">కాలరేఖ వరుసగా కనిపిస్తుంది. జీవితంలో మాత్రం మూడు ధారలు కలిసి ప్రవహిస్తాయి. ఒకదాన్ని నొక్కితే ఆ ధార మాత్రమే ప్రకాశిస్తుంది.</p>
         <div class="switcher">
-          <svg class="stream-svg viz" viewBox="0 0 360 200" role="img" aria-label="మూడు ధారలు కలిసే పథకం">
+          <svg class="stream-svg viz manuscript" viewBox="0 0 360 200" role="img" aria-label="మూడు ధారలు కలిసే పథకం">
             <title>మూడు ధారలు</title>
-            <path class="flow path-vaidik" d="M40 24 C 80 80, 120 110, 180 168" stroke="#9a3f12"/>
-            <path class="flow path-shramana" d="M180 24 C 180 80, 180 120, 180 168" stroke="#243056"/>
-            <path class="flow path-laukika" d="M320 24 C 280 80, 230 120, 180 168" stroke="#1e4a3c"/>
-            <path class="flow" d="M180 168 L180 190" stroke="#8a7044"/>
+            <g fill="none" stroke="var(--forest)" opacity=".45">
+              <path d="M21 42Q49 7 82 28T134 31M20 34Q53 3 83 21M109 52Q127 38 148 45M194 28Q224 3 251 25M198 19Q220 2 241 13M278 36Q308 10 346 31M314 40Q332 30 351 41"/>
+              <path d="M17 111Q55 93 80 111T121 113M20 119Q50 107 65 115M239 118Q269 101 285 108T340 107M271 124Q300 121 317 116M37 157Q59 139 91 154T133 151M229 150Q256 139 281 150T332 148"/>
+            </g>
+            <path d="M174 136C178 159 136 179 112 194H166C185 179 207 164 194 136Z" fill="var(--wash-indigo)"/>
+            <path d="M183 145Q190 168 145 188M172 171L159 181M135 184L124 190" fill="none"/>
+            <g class="flow path-vaidik" style="--pigment:var(--clay)">
+              <path class="current-bed" d="M26 51C66 47 42 79 90 87S150 87 163 110Q171 125 187 140L176 147Q154 135 147 118C134 99 107 106 81 98C31 86 49 64 26 62Z"/>
+              <path d="M34 56Q48 53 52 70T81 91M99 95Q137 95 151 111M162 123L179 141"/>
+            </g>
+            <g class="flow path-shramana" style="--pigment:var(--indigo)">
+              <path class="current-bed" d="M166 21C148 41 194 54 185 77S167 115 188 140L176 146C152 116 168 94 173 74S135 50 153 23Z"/>
+              <path d="M157 29Q153 42 170 54T179 79M173 90Q161 115 179 137"/>
+            </g>
+            <g class="flow path-laukika" style="--pigment:var(--forest)">
+              <path class="current-bed" d="M341 56C302 52 317 84 278 96S214 84 200 111Q191 121 191 146L180 143Q178 122 189 104C204 76 243 92 273 84S300 47 341 47Z"/>
+              <path d="M333 51Q315 48 305 70T278 90M261 93Q229 92 214 95T190 123M187 128L186 140"/>
+            </g>
+            <g fill="none" stroke="var(--forest)">
+              <path d="M28 139q7-7 8-15m0 15q5-6 10-7m261 36q6-8 7-17m1 17q5-8 13-10m-229 26q7-7 7-13m-13 13l-4-8"/>
+            </g>
           </svg>
           <div class="chips" role="radiogroup" aria-label="ధార">
             <label class="chip"><input type="radio" name="stream" value="vaidik" checked> వేదధార</label>

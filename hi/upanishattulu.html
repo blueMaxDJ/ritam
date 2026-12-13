@@ -17,7 +17,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#243056"/><circle cx="32" cy="32" r="16" fill="none" stroke="#f3ead7" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="#d4892a"/></svg>
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#243056" stroke-width="3.5"/><circle cx="16" cy="16" r="4.5" fill="#9a3f12"/></svg>
         <span>ऋतम्<small>सुनी हुई लय</small></span>
       </a>
       <nav class="lang-switch" aria-label="भाषा">
@@ -164,22 +164,46 @@
         <h2>एक पेड़, दो पक्षी</h2>
         <p class="prose">मुंडक उपनिषद्। दो पक्षी एक पेड़ पर मित्रता से हैं। एक फल खाता है। एक देखता रहता है। खाने वाला जीव है। देखने वाला आत्मा है। पक्षी को दबाओ।</p>
         <div class="switcher">
-          <svg class="birds-svg viz" viewBox="0 0 420 220" role="img" aria-label="पेड़ पर दो पक्षी">
+          <svg class="birds-svg viz manuscript" viewBox="0 0 420 220" role="img" aria-label="पेड़ पर दो पक्षी">
             <title>दो पक्षी</title>
-            <path d="M210 200 L210 70" stroke="#1e4a3c" stroke-width="6" fill="none"/>
-            <path d="M210 120 C 160 80, 120 90, 80 60" stroke="#1e4a3c" stroke-width="4" fill="none"/>
-            <path d="M210 100 C 260 60, 320 70, 360 46" stroke="#1e4a3c" stroke-width="4" fill="none"/>
+            <defs>
+              <g id="fig-leaf">
+                <path d="M0 0Q1-15 25-16Q20 1 0 0Z" fill="var(--wash-green)"/>
+                <path d="M0 0L18-11" fill="none"/>
+              </g>
+            </defs>
+            <path d="M30 202Q83 189 147 198T267 197T390 202M66 207Q108 202 133 207M292 206Q326 201 355 206" fill="none" stroke="var(--forest)" opacity=".65"/>
+            <path d="M179 200Q203 191 201 165L194 131Q166 111 105 111Q65 108 43 82Q68 100 108 101Q153 99 186 111Q177 79 150 58Q179 64 199 106Q215 77 246 66Q231 81 224 96Q269 74 317 75Q350 73 374 49Q357 80 321 85Q266 86 221 114Q214 142 223 169Q226 187 248 200Q230 202 212 194Q202 202 179 200Z" fill="var(--wash-clay)" stroke="var(--clay)"/>
+            <path d="M211 187Q206 156 210 130M206 122Q196 111 188 87M223 112Q246 99 262 97M201 128Q178 116 164 115" fill="none" stroke="var(--clay)"/>
+            <g stroke="var(--forest)">
+              <use href="#fig-leaf" transform="translate(60 96) rotate(210)"/>
+              <use href="#fig-leaf" transform="translate(74 104) rotate(270)"/>
+              <use href="#fig-leaf" transform="translate(100 106) rotate(170)"/>
+              <use href="#fig-leaf" transform="translate(163 70) rotate(240)"/>
+              <use href="#fig-leaf" transform="translate(176 78) rotate(-42)"/>
+              <use href="#fig-leaf" transform="translate(233 78) rotate(-22)"/>
+              <use href="#fig-leaf" transform="translate(352 68) rotate(-63)"/>
+              <use href="#fig-leaf" transform="translate(367 56) rotate(14)"/>
+              <use href="#fig-leaf" transform="translate(343 79) rotate(80)"/>
+              <use href="#fig-leaf" transform="translate(273 90) rotate(65)"/>
+            </g>
+            <g fill="var(--gold-ink)" stroke="var(--clay)">
+              <path d="M147 103Q148 112 143 120M279 86Q279 95 284 101M336 82Q336 94 331 101" fill="none"/>
+              <circle cx="142" cy="125" r="6"/><circle cx="285" cy="105" r="5"/><circle cx="330" cy="105" r="5"/>
+            </g>
             <g class="bird-eater">
-              <circle cx="118" cy="78" r="16" fill="#9a3f12"/>
-              <circle cx="132" cy="74" r="5" fill="#f3ead7"/>
-              <path d="M102 78 L78 70" stroke="#9a3f12" stroke-width="3"/>
+              <path d="M106 84Q82 76 73 60L111 70Q127 53 148 66Q156 66 161 71Q167 76 165 84L178 94L161 93Q154 99 143 91Q124 105 106 84Z" fill="var(--wash-saffron)"/>
+              <path d="M145 73Q124 65 113 82Q126 90 141 82Z" fill="var(--gold-ink)"/>
+              <path d="M118 81Q129 82 136 75M91 72L108 80M126 92L123 104L116 105M138 92L136 104L144 106" fill="none"/>
+              <circle cx="159" cy="80" r="2" fill="var(--indigo)"/>
+              <path d="M175 92q5-4 7 1q2 6-3 7q-6-1-4-8Z" fill="var(--clay)" stroke="var(--clay)"/>
             </g>
             <g class="bird-watcher">
-              <circle cx="330" cy="58" r="14" fill="#243056"/>
-              <circle cx="340" cy="54" r="4" fill="#f3ead7"/>
+              <path d="M282 68Q269 59 272 48L259 50L274 39Q280 29 291 34Q299 37 300 47Q311 53 324 55Q337 58 352 53Q344 68 322 68Q314 76 295 74Q288 73 282 68Z" fill="var(--wash-indigo)"/>
+              <path d="M287 56Q304 45 324 62Q310 68 296 64Z" fill="var(--indigo)"/>
+              <path d="M297 57L311 61M303 72L304 78L295 80M312 72L315 77L322 78" fill="none"/>
+              <circle cx="282" cy="42" r="2" fill="var(--indigo)"/>
             </g>
-            <circle cx="96" cy="108" r="6" fill="#c9842a"/>
-            <circle cx="150" cy="96" r="5" fill="#7d303c"/>
           </svg>
           <div class="chips" role="radiogroup" aria-label="पक्षी">
             <label class="chip"><input type="radio" name="bird" value="eater" checked> खाने वाला पक्षी</label>
@@ -242,15 +266,23 @@
         <p class="prose">तैत्तिरीय मनुष्य को पाँच परतों में दिखाता है। बाहरी परत अन्न है। भीतर की ओर आनंद। ये सीढ़ी हैं। आनंद की परत भी अंतिम बात नहीं। उपनिषद् आनंद का आधार ब्रह्म पूछता है।</p>
         <div class="switcher">
           <div class="kosha-nest viz" aria-hidden="true">
-            <div class="shell shell-anna"><span>अन्नमय</span>
-              <div class="shell shell-prana"><span>प्राणमय</span>
-                <div class="shell shell-mano"><span>मनोमय</span>
-                  <div class="shell shell-vijnana"><span>विज्ञानमय</span>
-                    <div class="shell shell-ananda">आनंद</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <svg class="manuscript" viewBox="0 0 200 196" aria-hidden="true">
+              <path class="shell shell-anna" style="--pigment:var(--clay)" d="M100 8C89 28 41 38 22 74C0 115 22 160 100 187C178 160 200 115 178 74C159 38 111 28 100 8Z"/>
+              <path class="shell shell-prana" style="--pigment:var(--forest)" d="M100 34C89 49 53 55 39 86C24 119 45 155 100 173C155 155 176 119 161 86C147 55 111 49 100 34Z"/>
+              <path class="shell shell-mano" style="--pigment:var(--gold-ink)" d="M100 61C91 71 66 77 56 98C44 125 61 147 100 160C139 147 156 125 144 98C134 77 109 71 100 61Z"/>
+              <path class="shell shell-vijnana" style="--pigment:var(--indigo)" d="M100 85C93 93 78 98 73 111C66 128 78 142 100 149C122 142 134 128 127 111C122 98 107 93 100 85Z"/>
+              <path class="shell shell-ananda" style="--pigment:var(--clay)" d="M100 106C95 113 87 116 87 124Q87 135 100 139Q113 135 113 124C113 116 105 113 100 106Z"/>
+              <g fill="none" opacity=".6">
+                <path d="M19 109Q22 145 66 169M181 109Q178 145 134 169M37 105Q37 135 70 154M163 105Q163 135 130 154M55 111Q55 132 79 148M145 111Q145 132 121 148"/>
+              </g>
+            </svg>
+            <ol class="kosha-key">
+              <li>अन्नमय</li>
+              <li>प्राणमय</li>
+              <li>मनोमय</li>
+              <li>विज्ञानमय</li>
+              <li>आनंद</li>
+            </ol>
           </div>
           <div class="chips" role="radiogroup" aria-label="कोश">
             <label class="chip"><input type="radio" name="kosha" value="anna" checked> अन्नमय</label>
@@ -273,29 +305,53 @@
         <h2>कठ का कहा रथ</h2>
         <p class="prose">हिस्से को दबाओ तो चित्र में वह हिस्सा चमकता है। बुद्धि लगाम छोड़ दे तो घोड़े विषयों की ओर दौड़ते हैं। उपनिषद् का जीवन-शास्त्र यही है।</p>
         <div class="switcher">
-          <svg class="chariot-svg viz" viewBox="0 0 640 280" role="img" aria-label="आत्मा रथी है, शरीर रथ है">
+          <svg class="chariot-svg viz manuscript" viewBox="15 37 590 194" role="img" aria-label="आत्मा रथी है, शरीर रथ है">
             <title>कठोपनिषद् का रथ</title>
-            <g class="part part-horses" fill="none" stroke="#9a3f12" stroke-width="2">
-              <ellipse cx="470" cy="168" rx="46" ry="22"/>
-              <ellipse cx="530" cy="160" rx="42" ry="20"/>
-              <ellipse cx="585" cy="168" rx="36" ry="16"/>
-              <path d="M430 150 C 450 140, 460 150, 470 158"/>
+            <defs>
+              <g id="chariot-horse">
+                <path d="M361 113Q339 110 328 131Q316 151 292 151Q306 147 313 126Q321 106 349 105Z" fill="var(--wash-clay)"/>
+                <path d="M451 108Q453 82 472 68L481 74Q466 96 464 116Z" fill="var(--clay)"/>
+                <path d="M435 133Q442 135 443 151L461 165L488 169L491 176L458 175L428 157L415 145M362 141L349 158L329 165L313 186L305 185L322 158L337 147L344 126" fill="var(--wash-clay)"/>
+                <path d="M345 113Q358 101 382 111Q405 121 431 106Q447 94 458 79Q466 70 477 70L480 57L487 70L495 64L495 78L521 96Q525 102 519 109L510 112L488 100Q482 121 462 137Q451 148 434 145L446 165L475 191L479 201H469L437 176L416 150Q392 153 375 144L369 162L378 178L366 199H355L368 177L354 165Q362 152 350 141Q338 125 345 113Z" fill="var(--horse-wash, var(--wash-saffron))"/>
+                <path d="M355 125Q362 119 369 126M377 141Q385 138 388 131M427 129Q442 117 453 105M469 91Q470 83 477 80M509 103L514 104M491 86L516 101M483 78Q478 91 488 100M442 104Q450 123 463 135" fill="none"/>
+                <circle cx="493" cy="84" r="2.4" fill="var(--indigo)" stroke="none"/>
+                <path d="M509 98L515 107M502 91L508 103" fill="none"/>
+              </g>
+              <g id="chariot-wheel">
+                <circle r="34" fill="var(--paper)" stroke-width="3"/><circle r="28" fill="var(--wash-indigo)"/>
+                <path d="M-28 0H28M0-28V28M-20-20L20 20M-20 20L20-20" fill="none" stroke-width="2.6"/>
+                <circle r="6" fill="var(--gold-ink)"/>
+              </g>
+            </defs>
+            <path d="M29 212Q142 208 236 213T411 211T562 214M63 221H142M235 224H296M389 220H448M509 222H539" fill="none" stroke="var(--forest)" opacity=".5"/>
+            <g class="part part-horses">
+              <use href="#chariot-horse" transform="translate(66 -15)" style="--horse-wash:var(--wash-clay)"/>
+              <use href="#chariot-horse"/>
             </g>
-            <g class="part part-reins" fill="none" stroke="#8a7044" stroke-width="2">
-              <path d="M250 132 C 320 120, 400 130, 470 150"/>
-              <path d="M250 142 C 330 150, 410 146, 500 156"/>
+            <g class="part part-cart">
+              <path d="M227 153Q323 157 431 125L437 133Q345 170 222 166Z" fill="var(--wash-clay)"/>
+              <path d="M64 127Q112 148 167 144L241 133L240 164Q214 183 148 183L79 172Z" fill="var(--wash-saffron)"/>
+              <path d="M73 144Q131 164 188 154L236 146M81 165L108 169M211 163L232 157" fill="none" stroke="var(--clay)"/>
+              <path d="M99 152L109 164L119 156L129 169L140 160L151 170L162 158L173 167L184 156L195 163" fill="none" stroke="var(--clay)"/>
+              <use href="#chariot-wheel" transform="translate(159 177)"/>
             </g>
-            <g class="part part-cart" fill="none" stroke="#243056" stroke-width="3">
-              <rect x="120" y="150" width="250" height="46" rx="8"/>
-              <circle cx="180" cy="214" r="28"/>
-              <circle cx="300" cy="214" r="28"/>
+            <g class="part part-rider">
+              <path d="M109 118Q108 101 120 94Q131 88 142 100L152 116L167 118L177 128L157 129L147 122L144 141L107 139Z" fill="var(--wash-saffron)"/>
+              <path d="M121 98Q131 107 141 109M116 107Q118 123 109 135M128 112L137 128L154 129" fill="none"/>
+              <path d="M120 77Q122 65 134 65Q147 66 148 76L153 82L148 85L146 94Q138 99 130 92L126 98L117 93Z" fill="var(--wash-clay)"/>
+              <path d="M118 86Q111 78 118 69Q115 62 123 59Q130 56 132 63Q145 60 150 71Q138 70 130 78L128 87Z" fill="var(--indigo)"/>
+              <path d="M143 78h1" stroke-width="2.8"/>
             </g>
-            <g class="part part-driver" fill="none" stroke="#1e4a3c" stroke-width="2">
-              <circle cx="250" cy="118" r="16"/>
-              <path d="M250 134 L250 158"/>
+            <g class="part part-driver">
+              <path d="M183 132Q183 113 194 98Q205 92 214 102L235 113L251 111L256 120L230 124L212 118L215 138L197 144Z" fill="var(--wash-green)"/>
+              <path d="M197 104Q195 124 191 135M213 110L230 119L245 116" fill="none"/>
+              <path d="M194 82Q192 69 203 67Q214 66 220 76L225 81L221 84L218 92Q214 99 206 93L204 101L194 97Z" fill="var(--wash-clay)"/>
+              <path d="M191 82Q186 72 196 67Q207 60 220 72Q204 73 199 82Z" fill="var(--forest)"/>
+              <path d="M215 79h1" stroke-width="2.8"/>
             </g>
-            <g class="part part-rider" fill="#d4892a" stroke="#243056" stroke-width="2">
-              <circle cx="190" cy="112" r="18"/>
+            <g class="part part-reins" fill="none" stroke="var(--clay)" stroke-width="2">
+              <path d="M252 114C322 121 422 92 512 105M252 117C329 134 478 85 579 90"/>
+              <path d="M251 114Q243 110 246 120Q251 124 256 117"/>
             </g>
           </svg>
           <div class="chips" role="radiogroup" aria-label="रथ का हिस्सा">
@@ -321,10 +377,10 @@
         <div class="switcher">
           <p class="mantra" lang="sa" style="text-align:center">ओं</p>
           <div class="state-bar viz" aria-hidden="true">
-            <span class="seg-wake"></span>
-            <span class="seg-dream"></span>
-            <span class="seg-sleep"></span>
-            <span class="seg-turiya"></span>
+            <span class="seg-wake"><svg class="manuscript" viewBox="0 0 64 64"><path d="M5 43Q17 27 29 42Q42 24 59 43V54H5Z" fill="var(--wash-green)"/><circle cx="30" cy="24" r="9" fill="var(--gold-ink)"/><path d="M30 10V6M16 14L12 10M44 14L48 10M13 24H8M47 24H52M12 49H48" fill="none"/></svg></span>
+            <span class="seg-dream"><svg class="manuscript" viewBox="0 0 64 64"><path d="M40 9Q19 19 30 38Q39 48 51 41Q41 57 25 51Q5 44 12 25Q18 11 40 9Z" fill="var(--wash-indigo)"/><path d="M45 16V31M38 23H52M55 34v8m-4-4h8M49 52q6-3 11 0" fill="none" stroke="var(--clay)"/></svg></span>
+            <span class="seg-sleep"><svg class="manuscript" viewBox="0 0 64 64"><path d="M11 46H57V51H11Z" fill="var(--wash-clay)"/><path d="M11 50v7m43-7v7M9 35v15M13 44Q11 32 26 34L32 44" fill="var(--paper)"/><path d="M24 45Q30 32 39 34Q47 35 49 40L55 40L56 46H24Z" fill="var(--wash-indigo)"/><path d="M28 20q5-4 10 0q5 4 10 0M38 11q5-4 10 0" fill="none"/></svg></span>
+            <span class="seg-turiya"><svg class="manuscript" viewBox="0 0 64 64"><path d="M32 6Q40 22 55 32Q40 42 32 58Q24 42 9 32Q24 22 32 6Z" fill="var(--wash-saffron)"/><path d="M32 16Q40 28 45 32Q40 36 32 48Q24 36 19 32Q24 28 32 16Z" fill="var(--paper)"/><circle cx="32" cy="32" r="4" fill="var(--clay)" stroke="none"/></svg></span>
           </div>
           <div class="chips" role="radiogroup" aria-label="अवस्था">
             <label class="chip"><input type="radio" name="state" value="wake" checked> जागना</label>

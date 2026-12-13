@@ -17,11 +17,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="30" fill="#243056"/>
-          <circle cx="32" cy="32" r="16" fill="none" stroke="#f3ead7" stroke-width="2"/>
-          <circle cx="32" cy="32" r="4" fill="#d4892a"/>
-        </svg>
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#243056" stroke-width="3.5"/><circle cx="16" cy="16" r="4.5" fill="#9a3f12"/></svg>
         <span>ऋतम्<small>सुनी हुई लय</small></span>
       </a>
       <nav class="lang-switch" aria-label="भाषा">
@@ -50,7 +46,32 @@
       </header>
 
       <div class="bindu" aria-label="चार दरवाज़े">
-        <div class="bindu-ring" aria-hidden="true"></div>
+        <svg class="bindu-ring manuscript" viewBox="0 0 320 320" aria-hidden="true">
+          <defs>
+            <path id="bindu-petal" d="M160 103Q126 88 124 48Q150 57 160 84Q170 57 196 48Q194 88 160 103Z"/>
+            <path id="bindu-leaf-vein" d="M160 96Q145 73 130 57M160 96Q175 73 190 57"/>
+          </defs>
+          <path d="M160 14Q216 46 249 71Q274 104 306 160Q274 216 249 249Q216 274 160 306Q104 274 71 249Q46 216 14 160Q46 104 71 71Q104 46 160 14Z" fill="var(--wash-saffron)"/>
+          <circle cx="160" cy="160" r="128" fill="var(--paper)"/>
+          <circle cx="160" cy="160" r="121" fill="none" stroke-dasharray="1 5"/>
+          <circle cx="160" cy="160" r="111" fill="var(--wash-indigo)"/>
+          <g fill="var(--wash-green)" stroke="var(--forest)">
+            <use href="#bindu-petal"/><use href="#bindu-petal" transform="rotate(90 160 160)"/>
+            <use href="#bindu-petal" transform="rotate(180 160 160)"/><use href="#bindu-petal" transform="rotate(270 160 160)"/>
+            <use href="#bindu-petal" transform="rotate(45 160 160) scale(.84)" x="30.48" y="30.48"/>
+            <use href="#bindu-petal" transform="rotate(135 160 160) scale(.84)" x="30.48" y="30.48"/>
+            <use href="#bindu-petal" transform="rotate(225 160 160) scale(.84)" x="30.48" y="30.48"/>
+            <use href="#bindu-petal" transform="rotate(315 160 160) scale(.84)" x="30.48" y="30.48"/>
+          </g>
+          <g fill="none" stroke="var(--forest)">
+            <use href="#bindu-leaf-vein"/><use href="#bindu-leaf-vein" transform="rotate(90 160 160)"/>
+            <use href="#bindu-leaf-vein" transform="rotate(180 160 160)"/><use href="#bindu-leaf-vein" transform="rotate(270 160 160)"/>
+          </g>
+          <path d="M160 88Q183 110 211 109Q209 137 232 160Q209 183 211 211Q183 209 160 232Q137 209 109 211Q111 183 88 160Q111 137 109 109Q137 111 160 88Z" fill="var(--indigo)"/>
+          <circle cx="160" cy="160" r="53" fill="var(--paper)" stroke="var(--gold-ink)" stroke-width="2.5"/>
+          <path d="M145 190H175M150 196H170" stroke="var(--gold-ink)" fill="none"/>
+          <circle cx="160" cy="133" r="5" fill="var(--clay)" stroke="none"/>
+        </svg>
         <div class="bindu-core">ऋतम्</div>
         <a class="bindu-node n1" href="nagarikata.html"><span>१</span>सभ्यता</a>
         <a class="bindu-node n2" href="vedalu.html"><span>२</span>वेद</a>
