@@ -1,9 +1,41 @@
 (function () {
+  const copy = window.RITAM_COPY || {
+    stages: {
+      brahmacharya: "చదువు",
+      grihastha: "ఇల్లు",
+      vanaprastha: "విడిచిపెట్టడం",
+      sannyasa: "వెతుకులాట"
+    },
+    axes: { dharma: "ధర్మం", artha: "అర్థం", kama: "కామం", moksha: "మోక్షం" },
+    counsel: {
+      balanced: "నాలుగూ దగ్గరగా ఉన్నాయి. ధర్మశాస్త్రం చూసిన గృహస్థ లయ ఇది: ధర్మం మిగతా మూడింటికీ కట్టు, అవి ధర్మాన్ని నింపుతాయి.",
+      lowDharma: "ధర్మం చాలా తగ్గింది. కథల్లో అర్థం, కామం దిక్కు తప్పేది ఇక్కడి నుండే. ఇది బొమ్మ, తీర్పు కాదు.",
+      highArtha: "అర్థం బలంగా ఉంది. ఈశ ఉపనిషత్తు కూడబెట్టే దాహాన్ని ఆపమంటుంది. సంపదను ఇంటి బాధ్యతగా ఉంచడమే ధర్మం.",
+      highKama: "కామం తప్పు కాదు. కఠోపనిషత్తు గుర్రాలు పరుగెత్తితే సారథి కళ్లెం పట్టాలి అంటుంది.",
+      highMoksha: "మోక్షపు వంపు ఉంది. ఉపనిషత్తు ఇల్లు వదిలేయమని మాత్రమే చెప్పదు. ‘నేను, నాది’ అనే పట్టును వదలమంటుంది.",
+      lowMoksha: "మోక్షపు ప్రశ్న ఇంకా చిన్నది. ఉపనిషత్తులు దాన్ని చివరి ఆసక్తిగా చూస్తాయి: చావులేనిది ఏమిటి?",
+      mixed: "ఇప్పుడు పెద్దది {high}. తక్కువైనది {low}. బొమ్మ అడిగేది ఒకదాన్ని చంపడం కాదు; నాలుగూ ఒక చక్రంలా తిరగడం."
+    },
+    bowl: {
+      all: "ఆరు రుచులూ పడ్డాయి. ఉగాది పచ్చడి సిద్ధం. వచ్చే ఏడాది ఒకే రుచితో రాదు; కలిపి స్వీకరించమని ఈ ఇంటి జ్ఞానం.",
+      empty: "గిన్నె ఖాళీగా ఉంది. పచ్చడి అంటే ఏడాదిని ఒక రుచికే కుదించకపోవడం.",
+      some: "ఇప్పుడు {n} రుచులు ఉన్నాయి. మిగిలినవి తీసేస్తే పచ్చడి అసంపూర్ణం. జీవితం కూడా తీపి మాత్రమే కాదు."
+    },
+    petal: {
+      add: "పొరలు {n}. బతుకమ్మ పూల కొండలా పెరుగుతుంది.",
+      reset: "మళ్లీ నాలుగు పొరల నుండి.",
+      immerse: "చెరువులో వదిలాం. పూలు నీళ్లకు, నీళ్లు మళ్లీ పంటకు. రేపు కొత్త పూలు."
+    },
+    mugguDot: "ముగ్గు చుక్క {n}"
+  };
+
+  const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+
   const stages = [
-    { max: 24, value: "brahmacharya", years: "చదువు" },
-    { max: 49, value: "grihastha", years: "ఇల్లు" },
-    { max: 74, value: "vanaprastha", years: "విడిచిపెట్టడం" },
-    { max: 200, value: "sannyasa", years: "వెతుకులాట" }
+    { max: 24, value: "brahmacharya" },
+    { max: 49, value: "grihastha" },
+    { max: 74, value: "vanaprastha" },
+    { max: 200, value: "sannyasa" }
   ];
 
   const ageInput = document.getElementById("age");
@@ -18,7 +50,7 @@
   function applyAge(age, moveRadio) {
     const stage = stageFor(age);
     if (ageNum) ageNum.textContent = String(age);
-    if (ageName) ageName.textContent = stage.years;
+    if (ageName) ageName.textContent = copy.stages[stage.value];
     if (boat) boat.style.left = `${((age - 8) / 82) * 100}%`;
     if (!moveRadio) return;
     const radio = document.querySelector(`input[name="ashrama"][value="${stage.value}"]`);
@@ -39,7 +71,7 @@
   }
 
   const axes = ["dharma", "artha", "kama", "moksha"];
-  const names = { dharma: "ధర్మం", artha: "అర్థం", kama: "కామం", moksha: "మోక్షం" };
+  const names = copy.axes;
   const dot = document.getElementById("balance-dot");
   const note = document.getElementById("balance-note");
 
@@ -50,27 +82,15 @@
 
   function counsel(v) {
     const spread = Math.max(...axes.map((k) => v[k])) - Math.min(...axes.map((k) => v[k]));
-    if (spread <= 2 && Math.min(...axes.map((k) => v[k])) >= 4) {
-      return "నాలుగూ దగ్గరగా ఉన్నాయి. ధర్మశాస్త్రం చూసిన గృహస్థ లయ ఇది: ధర్మం మిగతా మూడింటికీ కట్టు, అవి ధర్మాన్ని నింపుతాయి.";
-    }
-    if (v.dharma <= 2) {
-      return "ధర్మం చాలా తగ్గింది. కథల్లో అర్థం, కామం దిక్కు తప్పేది ఇక్కడి నుండే. ఇది బొమ్మ, తీర్పు కాదు.";
-    }
-    if (v.artha >= 8 && v.dharma <= 4) {
-      return "అర్థం బలంగా ఉంది. ఈశ ఉపనిషత్తు కూడబెట్టే దాహాన్ని ఆపమంటుంది. సంపదను ఇంటి బాధ్యతగా ఉంచడమే ధర్మం.";
-    }
-    if (v.kama >= 8 && v.dharma <= 4) {
-      return "కామం తప్పు కాదు. కఠోపనిషత్తు గుర్రాలు పరుగెత్తితే సారథి కళ్లెం పట్టాలి అంటుంది.";
-    }
-    if (v.moksha >= 8 && v.dharma <= 3) {
-      return "మోక్షపు వంపు ఉంది. ఉపనిషత్తు ఇల్లు వదిలేయమని మాత్రమే చెప్పదు. ‘నేను, నాది’ అనే పట్టును వదలమంటుంది.";
-    }
-    if (v.moksha <= 2) {
-      return "మోక్షపు ప్రశ్న ఇంకా చిన్నది. ఉపనిషత్తులు దాన్ని చివరి ఆసక్తిగా చూస్తాయి: చావులేనిది ఏమిటి?";
-    }
+    if (spread <= 2 && Math.min(...axes.map((k) => v[k])) >= 4) return copy.counsel.balanced;
+    if (v.dharma <= 2) return copy.counsel.lowDharma;
+    if (v.artha >= 8 && v.dharma <= 4) return copy.counsel.highArtha;
+    if (v.kama >= 8 && v.dharma <= 4) return copy.counsel.highKama;
+    if (v.moksha >= 8 && v.dharma <= 3) return copy.counsel.highMoksha;
+    if (v.moksha <= 2) return copy.counsel.lowMoksha;
     const low = axes.reduce((a, b) => (v[a] < v[b] ? a : b));
     const high = axes.reduce((a, b) => (v[a] > v[b] ? a : b));
-    return `ఇప్పుడు పెద్దది ${names[high]}. తక్కువైనది ${names[low]}. బొమ్మ అడిగేది ఒకదాన్ని చంపడం కాదు; నాలుగూ ఒక చక్రంలా తిరగడం.`;
+    return fill(copy.counsel.mixed, { high: names[high], low: names[low] });
   }
 
   function drawBalance() {
@@ -114,13 +134,9 @@
       if (chip) chip.classList.toggle("on", box.checked);
       if (box.checked) on += 1;
     });
-    if (on === tastes.length) {
-      bowlNote.textContent = "ఆరు రుచులూ పడ్డాయి. ఉగాది పచ్చడి సిద్ధం. వచ్చే ఏడాది ఒకే రుచితో రాదు; కలిపి స్వీకరించమని ఈ ఇంటి జ్ఞానం.";
-    } else if (on === 0) {
-      bowlNote.textContent = "గిన్నె ఖాళీగా ఉంది. పచ్చడి అంటే ఏడాదిని ఒక రుచికే కుదించకపోవడం.";
-    } else {
-      bowlNote.textContent = `ఇప్పుడు ${on} రుచులు ఉన్నాయి. మిగిలినవి తీసేస్తే పచ్చడి అసంపూర్ణం. జీవితం కూడా తీపి మాత్రమే కాదు.`;
-    }
+    if (on === tastes.length) bowlNote.textContent = copy.bowl.all;
+    else if (on === 0) bowlNote.textContent = copy.bowl.empty;
+    else bowlNote.textContent = fill(copy.bowl.some, { n: on });
   }
   tastes.forEach((box) => box.addEventListener("change", drawBowl));
   drawBowl();
@@ -150,17 +166,17 @@
     addPetal?.addEventListener("click", () => {
       if (petals < 9) petals += 1;
       drawPetals();
-      if (petalNote) petalNote.textContent = `పొరలు ${petals}. బతుకమ్మ పూల కొండలా పెరుగుతుంది.`;
+      if (petalNote) petalNote.textContent = fill(copy.petal.add, { n: petals });
     });
     resetPetal?.addEventListener("click", () => {
       petals = 4;
       drawPetals();
-      if (petalNote) petalNote.textContent = "మళ్లీ నాలుగు పొరల నుండి.";
+      if (petalNote) petalNote.textContent = copy.petal.reset;
     });
     immerse?.addEventListener("click", () => {
       petals = 1;
       drawPetals();
-      if (petalNote) petalNote.textContent = "చెరువులో వదిలాం. పూలు నీళ్లకు, నీళ్లు మళ్లీ పంటకు. రేపు కొత్త పూలు.";
+      if (petalNote) petalNote.textContent = copy.petal.immerse;
     });
   }
 
@@ -213,7 +229,7 @@
     button.className = "dot";
     button.style.left = `${pos(i).x}px`;
     button.style.top = `${pos(i).y}px`;
-    button.setAttribute("aria-label", `ముగ్గు చుక్క ${i + 1}`);
+    button.setAttribute("aria-label", fill(copy.mugguDot, { n: i + 1 }));
     button.addEventListener("click", () => {
       if (tip === null || !adjacent(tip, i)) tip = i;
       else {
